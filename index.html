@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fox OS — نظام إدارة الصيدلية لويندوز | يعمل على جهازك وبلا إنترنت</title>
-<meta name="description" content="Fox OS: نظام صيدلية عربي لويندوز — نقطة بيع سريعة، مخزون بدفعات وتواريخ صلاحية، محاسبة كاملة، ومساعد ذكي. يعمل على جهازك بلا إنترنت وبياناتك تبقى عندك. / Arabic pharmacy management software for Windows that runs offline.">
+<meta name="description" content="Fox OS: نظام صيدلية عربي لويندوز — نقطة بيع سريعة، مخزون بدفعات وتواريخ صلاحية، محاسبة كاملة، ومساعد ذكي. يعمل على جهازك بلا إنترنت وبياناتك تبقى عندك. نزّله وجرّبه 30 يومًا. / Arabic pharmacy management software for Windows that runs offline.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="canonical" href="https://mostafaokhrais.github.io/foxos-landing/">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fox OS">
 <meta property="og:title" content="Fox OS — نظام إدارة الصيدلية لويندوز">
-<meta property="og:description" content="نقطة بيع، مخزون بدفعات وصلاحية، ومحاسبة كاملة. يعمل على جهازك وبلا إنترنت.">
-<meta property="og:image" content="https://mostafaokhrais.github.io/foxos-landing/assets/img/dashboard.webp">
+<meta property="og:description" content="نقطة بيع، مخزون بدفعات وصلاحية، ومحاسبة كاملة. يعمل على جهازك وبلا إنترنت. جرّبه 30 يومًا.">
+<meta property="og:image" content="https://mostafaokhrais.github.io/foxos-landing/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://mostafaokhrais.github.io/foxos-landing/">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mostafaokhrais.github.io/foxos-landing/assets/img/og.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,22 +30,40 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="sprite">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 017 0"/><path d="M5 12.5a10 10 0 014-2.3"/><path d="M19 12.5a10 10 0 00-5.5-2.9"/><circle cx="12" cy="19.5" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 15l3-4 3 2 4-6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M18 14.3c1.8.8 3 2.6 3 5.7"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M18 6v12M20 6v12"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15L6 17z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></symbol>
+</svg>
+
 <a class="skip" href="#main"><span class="ar">تخطَّ إلى المحتوى</span><span class="en">Skip to content</span></a>
 
-<header class="site-head">
+<header class="site-head" id="head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Fox OS"><img src="assets/img/mark.svg" alt="" width="38" height="38"><span>Fox OS</span></a>
-    <nav class="nav" aria-label="الأقسام">
+    <nav class="nav" id="nav" aria-label="الأقسام">
+      <a href="#why"><span class="ar">لماذا Fox OS</span><span class="en">Why Fox OS</span></a>
       <a href="#tour"><span class="ar">الشاشات</span><span class="en">Screens</span></a>
       <a href="#features"><span class="ar">المزايا</span><span class="en">Features</span></a>
       <a href="#data"><span class="ar">بياناتك</span><span class="en">Your data</span></a>
-      <a href="#start"><span class="ar">البدء</span><span class="en">Get started</span></a>
       <a href="#download"><span class="ar">التنزيل</span><span class="en">Download</span></a>
       <a href="#faq"><span class="ar">أسئلة</span><span class="en">FAQ</span></a>
     </nav>
     <div class="head-actions">
       <button class="lang" id="lang" type="button" aria-label="Switch language / تبديل اللغة"><span class="ar">EN</span><span class="en">ع</span></button>
-      <a class="btn btn-primary btn-sm" href="#download"><span class="ar">نزّل للويندوز</span><span class="en">Download for Windows</span></a>
+      <a class="btn btn-primary btn-sm head-cta" href="#download"><span class="ar">نزّل للويندوز</span><span class="en">Download for Windows</span></a>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="القائمة / Menu"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -50,32 +71,34 @@
 <main id="main">
 <div id="top"></div>
 
+<!-- ═════════ البطل ═════════ -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
+      <p class="kicker"><svg class="ico"><use href="#i-shield"/></svg><span class="ar">للصيدليات العربية · ويندوز 10 و11</span><span class="en">For Arabic-speaking pharmacies · Windows 10 &amp; 11</span></p>
       <h1>
-        <span class="ar">نظامُ صيدليةٍ يعملُ على جهازك، وبياناتُك تبقى عندك</span>
-        <span class="en">Pharmacy software that runs on your PC — and keeps your data there</span>
+        <span class="ar">صيدليتُك كلُّها في شاشةٍ واحدة، وبياناتُك في جهازِك</span>
+        <span class="en">Your whole pharmacy on one screen — and your data on your PC</span>
       </h1>
       <p class="lede">
-        <span class="ar">بيعٌ سريع، ومخزونٌ بدفعاتٍ وتواريخِ صلاحية، ومحاسبةٌ كاملة. بواجهةٍ عربية، ويعملُ بلا إنترنت.</span>
-        <span class="en">Fast point of sale, batch- and expiry-aware inventory, and full accounting. Arabic (RTL) interface, works offline.</span>
+        <span class="ar">بيعٌ سريع، ومخزونٌ يراعي الدفعاتِ وتواريخَ الصلاحية، ومحاسبةٌ كاملة، ومساعدٌ ينبّهُك قبلَ أن تخسر. يعملُ على جهازِك بلا إنترنت وبواجهةٍ عربيةٍ كاملة.</span>
+        <span class="en">Fast point of sale, inventory that respects batches and expiry dates, full accounting, and an assistant that warns you before you lose money. Runs on your PC, offline, with a full Arabic interface.</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#download"><span class="ar">نزّل النسخةَ التجريبية</span><span class="en">Download the free trial</span></a>
-        <a class="btn btn-quiet" href="#tour"><span class="ar">شاهد الشاشات</span><span class="en">See the screens</span></a>
+        <a class="btn btn-primary btn-lg" href="#download"><svg class="ico"><use href="#i-download"/></svg><span class="ar">نزّل وجرّب 30 يومًا</span><span class="en">Download &amp; try for 30 days</span></a>
+        <a class="btn btn-quiet btn-lg" href="#tour"><span class="ar">شاهد الشاشات</span><span class="en">See the screens</span></a>
       </div>
-      <ul class="facts">
-        <li><span class="ar">ويندوز 10 و11</span><span class="en">Windows 10 &amp; 11</span></li>
-        <li><span class="ar">يعمل بلا إنترنت</span><span class="en">Works offline</span></li>
-        <li><span class="ar">الشيكل وضريبة القيمة المضافة</span><span class="en">ILS &amp; VAT built in</span></li>
-      </ul>
+      <p class="fine"><span class="ar">بلا بطاقةٍ ولا تسجيل. وبعدَ التجربةِ يلزمُ مفتاحُ تفعيل.</span><span class="en">No card, no sign-up. An activation key is needed after the trial.</span></p>
     </div>
+
     <div class="stage">
-      <div class="window">
+      <div class="window main-shot">
         <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fox OS</span></div>
         <img src="assets/img/dashboard.webp" width="2880" height="1800" alt="لوحة التحكم في Fox OS: مبيعات اليوم، أصناف تحتاج إعادة طلب، ومنحنى المبيعات لسبعة أيام" fetchpriority="high" data-alt-en="Fox OS dashboard: today's sales, items to reorder, and a seven-day sales curve">
       </div>
+      <figure class="phone">
+        <img src="assets/img/dashboard-mobile.webp" width="1170" height="2532" alt="Fox OS على شاشةِ الجوال" data-alt-en="Fox OS on a phone-sized screen" loading="lazy">
+      </figure>
       <div class="batch-tag" aria-hidden="true">
         <b><span class="ar">يصرفُ الأقدمَ صلاحيةً أولًا</span><span class="en">Dispenses the earliest expiry first</span></b>
         <small><span class="ar">الصرفُ يُراعي تاريخَ انتهاءِ كلِّ دفعة (FEFO)</span><span class="en">Every batch's expiry date drives dispensing (FEFO)</span></small>
@@ -84,9 +107,68 @@
       </div>
     </div>
   </div>
+
+  <div class="wrap">
+    <ul class="trust">
+      <li><svg class="ico"><use href="#i-wifi-off"/></svg><span class="ar">يعملُ بلا إنترنت</span><span class="en">Works offline</span></li>
+      <li><svg class="ico"><use href="#i-lock"/></svg><span class="ar">بياناتُك على جهازِك</span><span class="en">Your data stays on your PC</span></li>
+      <li><svg class="ico"><use href="#i-cash"/></svg><span class="ar">الشيكل وضريبةُ القيمةِ المضافة</span><span class="en">ILS &amp; VAT built in</span></li>
+      <li><svg class="ico"><use href="#i-clock"/></svg><span class="ar">تجربةٌ 30 يومًا</span><span class="en">30-day trial</span></li>
+      <li><svg class="ico"><use href="#i-shield"/></svg><span class="ar">اختباراتٌ آليةٌ لكلِّ إصدار</span><span class="en">Automated tests every release</span></li>
+    </ul>
+  </div>
 </section>
 
-<section id="tour" class="tint">
+<!-- ═════════ لماذا ═════════ -->
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span class="ar">مشاكلُ الصيدليةِ اليومية، وكيف يحلُّها</span><span class="en">The everyday problems of a pharmacy, and how it solves them</span></h2>
+      <p><span class="ar">صُمِّم Fox OS حولَ ما يُتعِبُ صاحبَ الصيدلية فعلًا.</span><span class="en">Fox OS is built around what really wears pharmacy owners down.</span></p>
+    </div>
+    <div class="bento">
+      <article class="tile t-big">
+        <p class="pain"><span class="ar">أدويةٌ تنتهي صلاحيتُها على الرفّ</span><span class="en">Medicine expiring on the shelf</span></p>
+        <h3><svg class="ico"><use href="#i-clock"/></svg><span class="ar">تنبيهٌ قبل أن تخسر، وصرفٌ بالأقدمِ أولًا</span><span class="en">Warned before you lose, dispensed oldest first</span></h3>
+        <p><span class="ar">كلُّ دفعةٍ بتاريخِ انتهائها. يظهرُ ما يقتربُ من الانتهاءِ وما نفدَ رصيدُه، ويصرفُ النظامُ الأقدمَ أولًا تلقائيًّا.</span><span class="en">Every batch carries its expiry date. You see what's nearing expiry and what's running low, and the system dispenses the oldest first automatically.</span></p>
+        <ul class="mini" aria-label="مثال">
+          <li><b><span class="ar">شراب سعال للأطفال</span><span class="en">Children's cough syrup</span></b><span class="pill warn"><span class="ar">28 يومًا</span><span class="en">28 days</span></span></li>
+          <li><b><span class="ar">إيبوبروفين 400 ملغ</span><span class="en">Ibuprofen 400 mg</span></b><span class="pill warn"><span class="ar">51 يومًا</span><span class="en">51 days</span></span></li>
+          <li><b><span class="ar">أموكسيسيلين 500 ملغ</span><span class="en">Amoxicillin 500 mg</span></b><span class="pill ok"><span class="ar">121 يومًا</span><span class="en">121 days</span></span></li>
+        </ul>
+        <p class="cap"><span class="ar">بياناتٌ تجريبية.</span><span class="en">Demo data.</span></p>
+      </article>
+      <article class="tile">
+        <p class="pain"><span class="ar">أخطاءُ الكاشير والأسعار</span><span class="en">Cashier mistakes and price tampering</span></p>
+        <h3><svg class="ico"><use href="#i-tag"/></svg><span class="ar">أسعارٌ يحدّدُها المالك</span><span class="en">Prices the owner controls</span></h3>
+        <p><span class="ar">يختارُ الكاشيرُ من أسعارِ الصنفِ المعتمدةِ فقط، ولا يُلغي فاتورةَ غيرِه. الصلاحياتُ تُفرَضُ في الخادم.</span><span class="en">Cashiers pick only from approved prices and can't void someone else's invoice. Permissions are enforced server-side.</span></p>
+      </article>
+      <article class="tile">
+        <p class="pain"><span class="ar">محاسبٌ وبرنامجٌ منفصلان</span><span class="en">A separate accountant and program</span></p>
+        <h3><svg class="ico"><use href="#i-chart"/></svg><span class="ar">محاسبةٌ جاهزةٌ داخلَ النظام</span><span class="en">Accounting built in</span></h3>
+        <p><span class="ar">كلُّ بيعٍ وشراءٍ يُرحَّلُ قيدًا تلقائيًّا: ميزانُ مراجعةٍ، قائمةُ دخل، ميزانيةٌ وضريبةُ قيمةٍ مضافة.</span><span class="en">Every sale and purchase posts a journal entry automatically: trial balance, income statement, balance sheet and VAT.</span></p>
+      </article>
+      <article class="tile">
+        <p class="pain"><span class="ar">القلقُ على الخصوصية</span><span class="en">Worry about privacy</span></p>
+        <h3><svg class="ico"><use href="#i-lock"/></svg><span class="ar">بياناتُك لا تغادرُ جهازَك</span><span class="en">Your data never leaves your PC</span></h3>
+        <p><span class="ar">لا حسابَ سحابيًّا ولا رفعَ للبيانات. ملفٌّ محليٌّ تنسخُه احتياطيًّا متى شئت.</span><span class="en">No cloud account, no uploads. One local file you can back up whenever you like.</span></p>
+      </article>
+      <article class="tile t-wide">
+        <p class="pain"><span class="ar">طابورٌ عند الصندوق</span><span class="en">A queue at the counter</span></p>
+        <h3><svg class="ico"><use href="#i-barcode"/></svg><span class="ar">بيعٌ بالباركود في ثوانٍ</span><span class="en">Barcode sales in seconds</span></h3>
+        <p><span class="ar">مفاتيحُ سريعة (F2 بحث، F3 باركود، F10 إتمام) ودفعٌ نقديٌّ أو بنكيٌّ أو محفظةٌ أو آجلٌ أو شيك.</span><span class="en">Quick keys (F2 search, F3 barcode, F10 finish) and cash, bank, wallet, credit or cheque payments.</span></p>
+      </article>
+      <article class="tile t-wide">
+        <p class="pain"><span class="ar">الإنترنتُ ينقطع</span><span class="en">The internet drops</span></p>
+        <h3><svg class="ico"><use href="#i-wifi-off"/></svg><span class="ar">لا يتوقّفُ عملُك</span><span class="en">Your work never stops</span></h3>
+        <p><span class="ar">البيعُ والمخزونُ والمحاسبةُ تعملُ محليًّا بالكامل؛ لا انتظارَ لاتصالٍ ولا اشتراكَ سحابيًّا.</span><span class="en">Sales, inventory and accounting run fully locally: no waiting for a connection, no cloud subscription.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ الشاشات ═════════ -->
+<section id="tour">
   <div class="wrap">
     <div class="sec-head">
       <h2><span class="ar">الشاشاتُ كما ستراها في صيدليتك</span><span class="en">The screens, as you'll see them in your pharmacy</span></h2>
@@ -102,81 +184,97 @@
     <div class="panel active" id="p-pos" role="tabpanel" aria-labelledby="t-pos">
       <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/img/pos.webp" width="2880" height="1800" loading="lazy" alt="شاشة نقطة البيع: سلة بصنفين، ملخص الفاتورة، وطرق الدفع" data-alt-en="Point of sale screen: a two-item cart, invoice summary, and payment methods"></div>
-      <ul>
-        <li><b><span class="ar">ابحثْ وبِع بلا تأخير</span><span class="en">Search and sell without delay</span></b><span><span class="ar">بحثٌ بالاسم أو بالباركود (F2 وF3) وإتمامُ البيع بمفتاح F10.</span><span class="en">Search by name or barcode (F2, F3) and complete the sale with F10.</span></span></li>
-        <li><b><span class="ar">كلُّ طرق الدفع</span><span class="en">Every payment method</span></b><span><span class="ar">نقدًا، بنك، محفظة، شيك وارد، آجل لعميل، أو دفعٌ مختلط.</span><span class="en">Cash, bank, wallet, incoming cheque, customer credit, or split payment.</span></span></li>
-        <li><b><span class="ar">أسعارٌ يحدّدُها المالك</span><span class="en">Prices the owner controls</span></b><span><span class="ar">يختارُ الكاشيرُ من الأسعارِ المعتمدة للصنف فقط؛ ولا يستطيعُ ابتكارَ سعر.</span><span class="en">Cashiers pick only from the item's approved prices — they can't invent one.</span></span></li>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-barcode"/></svg><div><b><span class="ar">ابحثْ وبِع بلا تأخير</span><span class="en">Search and sell without delay</span></b><span><span class="ar">بحثٌ بالاسم أو بالباركود (F2 وF3) وإتمامُ البيع بمفتاح F10.</span><span class="en">Search by name or barcode (F2, F3) and complete the sale with F10.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-cash"/></svg><div><b><span class="ar">كلُّ طرق الدفع</span><span class="en">Every payment method</span></b><span><span class="ar">نقدًا، بنك، محفظة، شيك وارد، آجل لعميل، أو دفعٌ مختلط.</span><span class="en">Cash, bank, wallet, incoming cheque, customer credit, or split payment.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-tag"/></svg><div><b><span class="ar">أسعارٌ يحدّدُها المالك</span><span class="en">Prices the owner controls</span></b><span><span class="ar">يختارُ الكاشيرُ من الأسعارِ المعتمدة للصنف فقط؛ ولا يستطيعُ ابتكارَ سعر.</span><span class="en">Cashiers pick only from the item's approved prices — they can't invent one.</span></span></div></li>
       </ul>
     </div>
 
     <div class="panel" id="p-inv" role="tabpanel" aria-labelledby="t-inv" hidden>
       <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/img/inventory.webp" width="2880" height="1800" loading="lazy" alt="شاشة المخزون والصلاحيات: قائمة الأصناف مع المخزون الحالي والحد الأدنى والحالة" data-alt-en="Inventory and expiry screen: items with current stock, minimum level, and status"></div>
-      <ul>
-        <li><b><span class="ar">رصيدٌ وحدٌّ أدنى وحالةٌ لكلِّ صنف</span><span class="en">Stock, minimum, and status per item</span></b><span><span class="ar">يظهرُ فورًا ما يحتاجُ إعادةَ طلب.</span><span class="en">What needs reordering is obvious at a glance.</span></span></li>
-        <li><b><span class="ar">دفعاتٌ وتواريخُ صلاحية</span><span class="en">Batches and expiry dates</span></b><span><span class="ar">مع استيرادِ الأصنافِ من ملفِّ CSV.</span><span class="en">With item import from a CSV file.</span></span></li>
-        <li><b><span class="ar">محاضرُ جردٍ فعلي</span><span class="en">Physical stock counts</span></b><span><span class="ar">يُقارَنُ المعدودُ بالمتوقّع، وتُرحَّلُ الفروقُ باعتمادٍ واحد.</span><span class="en">Counted vs. expected, with differences posted on one approval.</span></span></li>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-box"/></svg><div><b><span class="ar">رصيدٌ وحدٌّ أدنى وحالةٌ لكلِّ صنف</span><span class="en">Stock, minimum, and status per item</span></b><span><span class="ar">يظهرُ فورًا ما يحتاجُ إعادةَ طلب.</span><span class="en">What needs reordering is obvious at a glance.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-clock"/></svg><div><b><span class="ar">دفعاتٌ وتواريخُ صلاحية</span><span class="en">Batches and expiry dates</span></b><span><span class="ar">مع استيرادِ الأصنافِ من ملفِّ CSV.</span><span class="en">With item import from a CSV file.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b><span class="ar">محاضرُ جردٍ فعلي</span><span class="en">Physical stock counts</span></b><span><span class="ar">يُقارَنُ المعدودُ بالمتوقّع، وتُرحَّلُ الفروقُ باعتمادٍ واحد.</span><span class="en">Counted vs. expected, with differences posted on one approval.</span></span></div></li>
       </ul>
     </div>
 
     <div class="panel" id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden>
       <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/img/agent.webp" width="2880" height="1800" loading="lazy" alt="المساعد الذكي: تنبيهات الأصناف القريبة الانتهاء وما تحت حد الطلب" data-alt-en="The assistant: alerts for near-expiry items and items below reorder level"></div>
-      <ul>
-        <li><b><span class="ar">تنبيهاتٌ قبل أن تتحوّلَ إلى خسارة</span><span class="en">Alerts before they become losses</span></b><span><span class="ar">أصنافٌ تقتربُ من الانتهاء، وأخرى تحتَ حدِّ الطلب.</span><span class="en">Items nearing expiry, and items under their reorder level.</span></span></li>
-        <li><b><span class="ar">أسئلةٌ تُجاب من بياناتِك</span><span class="en">Questions answered from your data</span></b><span><span class="ar">رصيدُ صنفٍ وحركتُه في فترة؛ يقرأُ بياناتِ منشأتِك فقط وكلُّ رقمٍ بمصدره.</span><span class="en">An item's balance and its movement over a period — it reads only your establishment's data, with every figure sourced.</span></span></li>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-bell"/></svg><div><b><span class="ar">تنبيهاتٌ قبل أن تتحوّلَ إلى خسارة</span><span class="en">Alerts before they become losses</span></b><span><span class="ar">أصنافٌ تقتربُ من الانتهاء، وأخرى تحتَ حدِّ الطلب.</span><span class="en">Items nearing expiry, and items under their reorder level.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-spark"/></svg><div><b><span class="ar">أسئلةٌ تُجاب من بياناتِك</span><span class="en">Questions answered from your data</span></b><span><span class="ar">رصيدُ صنفٍ وحركتُه في فترة؛ يقرأُ بياناتِ منشأتِك فقط وكلُّ رقمٍ بمصدره.</span><span class="en">An item's balance and its movement over a period — it reads only your establishment's data, with every figure sourced.</span></span></div></li>
       </ul>
     </div>
 
     <div class="panel" id="p-dash" role="tabpanel" aria-labelledby="t-dash" hidden>
       <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <img src="assets/img/dashboard.webp" width="2880" height="1800" loading="lazy" alt="لوحة التحكم: مبيعات اليوم والمشتريات وأفضل الأصناف مبيعًا" data-alt-en="Dashboard: today's sales and purchases, and best-selling items"></div>
-      <ul>
-        <li><b><span class="ar">يومُك في نظرة</span><span class="en">Your day at a glance</span></b><span><span class="ar">مبيعاتُ اليوم والمشتريات وعددُ العملاء وأصنافُ إعادة الطلب.</span><span class="en">Today's sales, purchases, customer count, and reorder items.</span></span></li>
-        <li><b><span class="ar">اتجاهُ المبيعات</span><span class="en">Sales trend</span></b><span><span class="ar">منحنى سبعةِ أيامٍ وأفضلُ خمسةِ أصنافٍ مبيعًا.</span><span class="en">A seven-day curve and the top five best sellers.</span></span></li>
-        <li><b><span class="ar">آخرُ الفواتير</span><span class="en">Latest invoices</span></b><span><span class="ar">بحالتِها ومبالغِها دون أن تغادرَ الرئيسية.</span><span class="en">With status and amounts, without leaving the home screen.</span></span></li>
+      <ul class="points">
+        <li><svg class="ico"><use href="#i-chart"/></svg><div><b><span class="ar">يومُك في نظرة</span><span class="en">Your day at a glance</span></b><span><span class="ar">مبيعاتُ اليوم والمشتريات وعددُ العملاء وأصنافُ إعادة الطلب.</span><span class="en">Today's sales, purchases, customer count, and reorder items.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-chart"/></svg><div><b><span class="ar">اتجاهُ المبيعات</span><span class="en">Sales trend</span></b><span><span class="ar">منحنى سبعةِ أيامٍ وأفضلُ خمسةِ أصنافٍ مبيعًا.</span><span class="en">A seven-day curve and the top five best sellers.</span></span></div></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><div><b><span class="ar">آخرُ الفواتير</span><span class="en">Latest invoices</span></b><span><span class="ar">بحالتِها ومبالغِها دون أن تغادرَ الرئيسية.</span><span class="en">With status and amounts, without leaving the home screen.</span></span></div></li>
       </ul>
     </div>
     <p class="note-demo"><span class="ar">اللقطاتُ من نسخةٍ تجريبيةٍ ببياناتٍ وهمية.</span><span class="en">Captures come from a demo copy with made-up data.</span></p>
   </div>
 </section>
 
+<!-- ═════════ أرقام ═════════ -->
+<section class="numbers on-dark">
+  <div class="wrap">
+    <ul class="stats">
+      <li><b>30</b><span><span class="ar">يومًا تجربةً كاملةَ المزايا</span><span class="en">days of a full-featured trial</span></span></li>
+      <li><b>16</b><span><span class="ar">شاشةً رئيسية</span><span class="en">main screens</span></span></li>
+      <li><b>8</b><span><span class="ar">تقاريرَ وكشوفاتٍ محاسبية</span><span class="en">accounting reports &amp; statements</span></span></li>
+      <li><b>5</b><span><span class="ar">أدوارٍ بصلاحياتٍ مختلفة</span><span class="en">roles with different permissions</span></span></li>
+      <li><b>100+</b><span><span class="ar">فحصٍ آليٍّ قبلَ كلِّ إصدار</span><span class="en">automated checks before every release</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ المزايا ═════════ -->
 <section id="features">
   <div class="wrap">
     <div class="sec-head">
       <h2><span class="ar">كلُّ ما تحتاجُه الصيدليةُ في برنامجٍ واحد</span><span class="en">Everything a pharmacy needs in one program</span></h2>
     </div>
     <div class="index">
-      <div><h3><span class="ar">البيعُ والصندوق</span><span class="en">Sales &amp; cash drawer</span></h3><p><span class="ar">ورديات، جردُ النقدية عند الإغلاق، مرتجعات، وإلغاءُ الفاتورةِ بصلاحية.</span><span class="en">Shifts, cash count at close, returns, and permission-based voids.</span></p></div>
-      <div><h3><span class="ar">المخزونُ والصلاحية</span><span class="en">Inventory &amp; expiry</span></h3><p><span class="ar">دفعاتٌ، تقريرُ صلاحية، حدودُ إعادةِ الطلب، ومحاضرُ جرد.</span><span class="en">Batches, an expiry report, reorder levels, and stock counts.</span></p></div>
-      <div><h3><span class="ar">المشترياتُ والموردون</span><span class="en">Purchasing &amp; suppliers</span></h3><p><span class="ar">فواتيرُ شراء، أوامرُ شراء، مرتجعاتٌ، دفعاتٌ للمورد، وكشفُ حسابٍ مع أعمارِ الذمم.</span><span class="en">Purchase invoices and orders, returns, supplier payments, and statements with ageing.</span></p></div>
-      <div><h3><span class="ar">العملاءُ والذمم</span><span class="en">Customers &amp; credit</span></h3><p><span class="ar">بيعٌ آجل بحدِّ ائتمان، تحصيلاتٌ، وكشفُ حسابٍ لكلِّ عميل.</span><span class="en">Credit sales with limits, collections, and a statement per customer.</span></p></div>
-      <div><h3><span class="ar">المحاسبة</span><span class="en">Accounting</span></h3><p><span class="ar">شجرةُ حسابات، قيودٌ يدوية، ميزانُ مراجعة، قائمةُ دخل، ميزانيةٌ عمومية، ضريبةُ القيمةِ المضافة، وإقفالُ الأشهر.</span><span class="en">Chart of accounts, manual journals, trial balance, income statement, balance sheet, VAT, and month-end close.</span></p></div>
-      <div><h3><span class="ar">الرواتبُ والأصولُ والشركاء</span><span class="en">Payroll, assets &amp; partners</span></h3><p><span class="ar">مسيّراتُ رواتب، أصولٌ ثابتةٌ بإهلاكٍ شهري، وحساباتُ الشركاءِ ورأسُ المال.</span><span class="en">Payroll runs, fixed assets with monthly depreciation, and partner capital accounts.</span></p></div>
-      <div><h3><span class="ar">الشيكاتُ والبنوك</span><span class="en">Cheques &amp; banks</span></h3><p><span class="ar">شيكاتٌ واردةٌ وصادرة، ومطابقةٌ بنكيةٌ لكشفِ الحساب.</span><span class="en">Incoming and outgoing cheques, and bank statement reconciliation.</span></p></div>
-      <div><h3><span class="ar">الأدوارُ والمنشآت</span><span class="en">Roles &amp; establishments</span></h3><p><span class="ar">خمسةُ أدوارٍ بصلاحياتٍ مختلفة، وإنشاءُ أكثرَ من منشأةٍ والتبديلُ بينها.</span><span class="en">Five roles with different permissions, and multiple establishments you can switch between.</span></p></div>
+      <div><svg class="ico"><use href="#i-cash"/></svg><h3><span class="ar">البيعُ والصندوق</span><span class="en">Sales &amp; cash drawer</span></h3><p><span class="ar">ورديات، جردُ النقدية عند الإغلاق، مرتجعات، وإلغاءُ الفاتورةِ بصلاحية.</span><span class="en">Shifts, cash count at close, returns, and permission-based voids.</span></p></div>
+      <div><svg class="ico"><use href="#i-box"/></svg><h3><span class="ar">المخزونُ والصلاحية</span><span class="en">Inventory &amp; expiry</span></h3><p><span class="ar">دفعاتٌ، تقريرُ صلاحية، حدودُ إعادةِ الطلب، ومحاضرُ جرد.</span><span class="en">Batches, an expiry report, reorder levels, and stock counts.</span></p></div>
+      <div><svg class="ico"><use href="#i-download"/></svg><h3><span class="ar">المشترياتُ والموردون</span><span class="en">Purchasing &amp; suppliers</span></h3><p><span class="ar">فواتيرُ شراء، أوامرُ شراء، مرتجعاتٌ، دفعاتٌ للمورد، وكشفُ حسابٍ مع أعمارِ الذمم.</span><span class="en">Purchase invoices and orders, returns, supplier payments, and statements with ageing.</span></p></div>
+      <div><svg class="ico"><use href="#i-users"/></svg><h3><span class="ar">العملاءُ والذمم</span><span class="en">Customers &amp; credit</span></h3><p><span class="ar">بيعٌ آجل بحدِّ ائتمان، تحصيلاتٌ، وكشفُ حسابٍ لكلِّ عميل.</span><span class="en">Credit sales with limits, collections, and a statement per customer.</span></p></div>
+      <div><svg class="ico"><use href="#i-chart"/></svg><h3><span class="ar">المحاسبة</span><span class="en">Accounting</span></h3><p><span class="ar">شجرةُ حسابات، قيودٌ يدوية، ميزانُ مراجعة، قائمةُ دخل، ميزانيةٌ عمومية، ضريبةُ القيمةِ المضافة، وإقفالُ الأشهر.</span><span class="en">Chart of accounts, manual journals, trial balance, income statement, balance sheet, VAT, and month-end close.</span></p></div>
+      <div><svg class="ico"><use href="#i-users"/></svg><h3><span class="ar">الرواتبُ والأصولُ والشركاء</span><span class="en">Payroll, assets &amp; partners</span></h3><p><span class="ar">مسيّراتُ رواتب، أصولٌ ثابتةٌ بإهلاكٍ شهري، وحساباتُ الشركاءِ ورأسُ المال.</span><span class="en">Payroll runs, fixed assets with monthly depreciation, and partner capital accounts.</span></p></div>
+      <div><svg class="ico"><use href="#i-cash"/></svg><h3><span class="ar">الشيكاتُ والبنوك</span><span class="en">Cheques &amp; banks</span></h3><p><span class="ar">شيكاتٌ واردةٌ وصادرة، ومطابقةٌ بنكيةٌ لكشفِ الحساب.</span><span class="en">Incoming and outgoing cheques, and bank statement reconciliation.</span></p></div>
+      <div><svg class="ico"><use href="#i-lock"/></svg><h3><span class="ar">الأدوارُ والمنشآت</span><span class="en">Roles &amp; establishments</span></h3><p><span class="ar">خمسةُ أدوارٍ بصلاحياتٍ مختلفة، وإنشاءُ أكثرَ من منشأةٍ والتبديلُ بينها.</span><span class="en">Five roles with different permissions, and multiple establishments you can switch between.</span></p></div>
     </div>
     <p class="also"><span class="ar">لا يقتصرُ على الصيدليات: يتكيّفُ دليلُ الحساباتِ والإعدادُ مع أنشطةٍ أخرى مثل السوبرماركت ومتاجرِ التبغ.</span><span class="en">Not only for pharmacies: the chart of accounts and settings adapt to other trades such as supermarkets and tobacco shops.</span></p>
   </div>
 </section>
 
+<!-- ═════════ البيانات ═════════ -->
 <section id="data" class="on-dark">
   <div class="wrap">
     <div class="sec-head">
       <h2><span class="ar">بياناتُك في جهازك، ومحميّةٌ بالتصميم</span><span class="en">Your data lives on your PC, protected by design</span></h2>
       <p><span class="ar">يعملُ الخادمُ على جهازِك فقط ولا يستمعُ لأيِّ شبكة، وتُحفظُ بياناتُ الصيدليةِ في ملفٍّ محلّي.</span><span class="en">The server runs only on your machine and listens to no network; pharmacy data is kept in a local file.</span></p>
     </div>
-    <div class="trust">
-      <div><h3><span class="ar">صلاحياتٌ تُفرَضُ في الخادم</span><span class="en">Permissions enforced server-side</span></h3><p><span class="ar">لا يُمكنُ للكاشيرِ تعديلُ سعرٍ أو إلغاءُ فاتورةِ غيرِه ولو عبثَ بالواجهة.</span><span class="en">A cashier can't change a price or void someone else's invoice, even by tampering with the screen.</span></p></div>
-      <div><h3><span class="ar">كلماتُ مرورٍ وجلساتٌ آمنة</span><span class="en">Strong passwords, safe sessions</span></h3><p><span class="ar">تجزئةٌ مُملَّحةٌ لكلماتِ المرور، وحدُّ محاولاتٍ لكلِّ مستخدم، وجلسةٌ في كوكي مخفيٍّ عن السكربتات.</span><span class="en">Salted password hashing, per-user attempt limits, and a session cookie hidden from scripts.</span></p></div>
-      <div><h3><span class="ar">رمزُ إعدادٍ لمرّةٍ واحدة</span><span class="en">One-time setup token</span></h3><p><span class="ar">إنشاءُ حسابِ المدير يتطلّبُ رمزًا يُستهلَكُ عند أولِ استخدام.</span><span class="en">Creating the admin account needs a token that is consumed on first use.</span></p></div>
-      <div><h3><span class="ar">سجلُّ تدقيقٍ ونسخٌ احتياطي</span><span class="en">Audit log and backups</span></h3><p><span class="ar">تُسجَّلُ العملياتُ الحسّاسة، وتُنشئُ نسخًا احتياطيةً وملفّاتِ تصديرٍ بضغطةِ زر.</span><span class="en">Sensitive actions are logged, and you can create backups and exports in a click.</span></p></div>
-      <div><h3><span class="ar">اختباراتٌ آليةٌ لكلِّ إصدار</span><span class="en">Automated tests on every release</span></h3><p><span class="ar">أكثرُ من مئةِ فحصٍ للواجهةِ البرمجيةِ والأمنِ تعملُ قبلَ بناءِ كلِّ نسخة.</span><span class="en">Over a hundred API and security checks run before every build.</span></p></div>
-      <div><h3><span class="ar">بياناتُ صيدليتك لا تُرسَلُ إلى أيِّ خادم</span><span class="en">Your pharmacy data is never sent to a server</span></h3><p><span class="ar">الاتصالاتُ الخارجيةُ الوحيدة: جلبُ أخبارٍ صيدلانيةٍ عامّة عند استعمالِ صفحةِ الأخبار، وفحصُ قائمةِ إيقافِ التراخيصِ (قراءةٌ بسيطةٌ لا تحملُ أيَّ بيانات)، وربطُ مساعدٍ خارجيٍّ إن فعّلتَه أنت.</span><span class="en">The only outside connections: fetching public pharmacy news when you use the News page, a licence-revocation list check (a plain read that carries no data), and an external assistant if you turn it on.</span></p></div>
+    <div class="trust-grid">
+      <div><svg class="ico"><use href="#i-shield"/></svg><h3><span class="ar">صلاحياتٌ تُفرَضُ في الخادم</span><span class="en">Permissions enforced server-side</span></h3><p><span class="ar">لا يُمكنُ للكاشيرِ تعديلُ سعرٍ أو إلغاءُ فاتورةِ غيرِه ولو عبثَ بالواجهة.</span><span class="en">A cashier can't change a price or void someone else's invoice, even by tampering with the screen.</span></p></div>
+      <div><svg class="ico"><use href="#i-lock"/></svg><h3><span class="ar">كلماتُ مرورٍ وجلساتٌ آمنة</span><span class="en">Strong passwords, safe sessions</span></h3><p><span class="ar">تجزئةٌ مُملَّحةٌ لكلماتِ المرور، وحدُّ محاولاتٍ لكلِّ مستخدم، وجلسةٌ في كوكي مخفيٍّ عن السكربتات.</span><span class="en">Salted password hashing, per-user attempt limits, and a session cookie hidden from scripts.</span></p></div>
+      <div><svg class="ico"><use href="#i-check"/></svg><h3><span class="ar">رمزُ إعدادٍ لمرّةٍ واحدة</span><span class="en">One-time setup token</span></h3><p><span class="ar">إنشاءُ حسابِ المدير يتطلّبُ رمزًا يُستهلَكُ عند أولِ استخدام.</span><span class="en">Creating the admin account needs a token that is consumed on first use.</span></p></div>
+      <div><svg class="ico"><use href="#i-box"/></svg><h3><span class="ar">سجلُّ تدقيقٍ ونسخٌ احتياطي</span><span class="en">Audit log and backups</span></h3><p><span class="ar">تُسجَّلُ العملياتُ الحسّاسة، وتُنشئُ نسخًا احتياطيةً وملفّاتِ تصديرٍ بضغطةِ زر.</span><span class="en">Sensitive actions are logged, and you can create backups and exports in a click.</span></p></div>
+      <div><svg class="ico"><use href="#i-spark"/></svg><h3><span class="ar">اختباراتٌ آليةٌ لكلِّ إصدار</span><span class="en">Automated tests on every release</span></h3><p><span class="ar">أكثرُ من مئةِ فحصٍ للواجهةِ البرمجيةِ والأمنِ تعملُ قبلَ بناءِ كلِّ نسخة.</span><span class="en">Over a hundred API and security checks run before every build.</span></p></div>
+      <div><svg class="ico"><use href="#i-wifi-off"/></svg><h3><span class="ar">بياناتُ صيدليتك لا تُرسَلُ إلى أيِّ خادم</span><span class="en">Your pharmacy data is never sent to a server</span></h3><p><span class="ar">الاتصالاتُ الخارجيةُ الوحيدة: جلبُ أخبارٍ صيدلانيةٍ عامّة عند استعمالِ صفحةِ الأخبار، وفحصُ قائمةِ إيقافِ التراخيصِ (قراءةٌ بسيطةٌ لا تحملُ أيَّ بيانات)، وربطُ مساعدٍ خارجيٍّ إن فعّلتَه أنت.</span><span class="en">The only outside connections: fetching public pharmacy news when you use the News page, a licence-revocation list check (a plain read that carries no data), and an external assistant if you turn it on.</span></p></div>
     </div>
   </div>
 </section>
 
+<!-- ═════════ البدء ═════════ -->
 <section id="start">
   <div class="wrap">
     <div class="sec-head">
@@ -191,30 +289,35 @@
   </div>
 </section>
 
-<section id="download" class="on-dark">
+<!-- ═════════ التنزيل ═════════ -->
+<section id="download" class="dl-sec">
   <div class="wrap">
-    <div class="sec-head">
-      <h2><span class="ar">نزّل Fox OS وجرّبه ثلاثين يومًا</span><span class="en">Download Fox OS and try it for 30 days</span></h2>
-      <p><span class="ar">الإصدار 1.0.2 لويندوز 10 و11 (64 بت). بعدَ الفترةِ التجريبيةِ يلزمُ مفتاحُ تفعيل — راسلْنا للترخيص.</span><span class="en">Version 1.0.2 for Windows 10 and 11 (64-bit). After the trial period an activation key is required — contact us for a license.</span></p>
-    </div>
-    <ul class="dl">
-      <li>
-        <div><b><span class="ar">المُثبِّت (موصى به)</span><span class="en">Installer (recommended)</span></b><small><span class="ar">يُنشئُ اختصارًا في سطحِ المكتب وقائمةِ ابدأ.</span><span class="en">Adds a desktop and Start-menu shortcut.</span></small><code>126.1 MB · SHA-256 21247E97D625AB8B48B3F80218D63BF0581BFB5D8941E3A12006F374A6837099</code></div>
-        <a class="btn btn-primary" href="https://github.com/MostafaOkhrais/foxos-landing/releases/download/v1.0.2/FoxOS-Setup-1.0.2.exe" rel="noopener"><span class="ar">نزّل المُثبِّت</span><span class="en">Download installer</span></a>
-      </li>
-      <li>
-        <div><b><span class="ar">نسخةٌ محمولة</span><span class="en">Portable copy</span></b><small><span class="ar">تعملُ دون تثبيت، مناسبةٌ للتجربةِ السريعة أو من فلاشة.</span><span class="en">Runs without installing — handy for a quick try or from a USB drive.</span></small><code>117.0 MB · SHA-256 B17E3E3F6ABDE0D3653C68B6007C38D5968567A5F4CDF39CF39C18B737198AC5</code></div>
-        <a class="btn btn-quiet" href="https://github.com/MostafaOkhrais/foxos-landing/releases/download/v1.0.2/FoxOS-Portable-1.0.2.exe" rel="noopener"><span class="ar">نزّل النسخةَ المحمولة</span><span class="en">Download portable</span></a>
-      </li>
-    </ul>
-    <div class="smartscreen" role="note">
-      <b><span class="ar">تنبيهٌ عند التشغيل الأول</span><span class="en">Heads-up on first run</span></b>
-      <p><span class="ar">الملفُّ غيرُ موقَّعٍ رقميًّا بعد، فقد يعرضُ ويندوز تحذيرَ SmartScreen («حمى ويندوز جهازَك»). اضغطْ «مزيدٌ من المعلومات» ثم «تشغيلٌ على أيِّ حال». وللاطمئنانِ قارنْ مجموعَ SHA-256 للملفِّ المنزَّل بالمكتوبِ أعلاه (في PowerShell: <code>Get-FileHash اسم_الملف</code>).</span><span class="en">The file isn't code-signed yet, so Windows may show a SmartScreen warning ("Windows protected your PC"). Click "More info", then "Run anyway". For peace of mind, compare the SHA-256 of your download with the value above (in PowerShell: <code>Get-FileHash file_name</code>).</span></p>
+    <div class="dl-card">
+      <div class="dl-head">
+        <p class="kicker light"><svg class="ico"><use href="#i-download"/></svg><span class="ar">التنزيل · الإصدار <span data-rel="ver">1.0.3</span></span><span class="en">Download · Version <span data-rel="ver">1.0.3</span></span></p>
+        <h2><span class="ar">نزّل Fox OS وجرّبه ثلاثين يومًا</span><span class="en">Download Fox OS and try it for 30 days</span></h2>
+        <p><span class="ar">لويندوز 10 و11 (64 بت). بعدَ الفترةِ التجريبيةِ يلزمُ مفتاحُ تفعيل — راسلْنا للترخيص.</span><span class="en">For Windows 10 and 11 (64-bit). After the trial period an activation key is required — contact us for a license.</span></p>
+      </div>
+      <ul class="dl">
+        <li>
+          <div><b><span class="ar">المُثبِّت (موصى به)</span><span class="en">Installer (recommended)</span></b><small><span class="ar">يُنشئُ اختصارًا في سطحِ المكتب وقائمةِ ابدأ.</span><span class="en">Adds a desktop and Start-menu shortcut.</span></small><code><span data-rel="setup-size">127.2</span> MB · SHA-256 <span data-rel="setup-sha">3D7523632531B660D0BB1B6AC7242EA331EC1F1C67CD5A0838D05E50F9B54FA6</span></code></div>
+          <a class="btn btn-primary" data-rel-href="setup" href="https://github.com/MostafaOkhrais/foxos-landing/releases/download/v1.0.3/FoxOS-Setup-1.0.3.exe" rel="noopener"><svg class="ico"><use href="#i-download"/></svg><span class="ar">نزّل المُثبِّت</span><span class="en">Download installer</span></a>
+        </li>
+        <li>
+          <div><b><span class="ar">نسخةٌ محمولة</span><span class="en">Portable copy</span></b><small><span class="ar">تعملُ دون تثبيت، مناسبةٌ للتجربةِ السريعة أو من فلاشة.</span><span class="en">Runs without installing — handy for a quick try or from a USB drive.</span></small><code><span data-rel="portable-size">117.0</span> MB · SHA-256 <span data-rel="portable-sha">CD7B2CF3AEB4C4235AC57E5EFF307DE891E109E577CDDBEA90EBB7E00709D15D</span></code></div>
+          <a class="btn btn-quiet-light" data-rel-href="portable" href="https://github.com/MostafaOkhrais/foxos-landing/releases/download/v1.0.3/FoxOS-Portable-1.0.3.exe" rel="noopener"><svg class="ico"><use href="#i-download"/></svg><span class="ar">نزّل النسخةَ المحمولة</span><span class="en">Download portable</span></a>
+        </li>
+      </ul>
+      <div class="smartscreen" role="note">
+        <b><span class="ar">تنبيهٌ عند التشغيل الأول</span><span class="en">Heads-up on first run</span></b>
+        <p><span class="ar">الملفُّ غيرُ موقَّعٍ رقميًّا بعد، فقد يعرضُ ويندوز تحذيرَ SmartScreen («حمى ويندوز جهازَك»). اضغطْ «مزيدٌ من المعلومات» ثم «تشغيلٌ على أيِّ حال». وللاطمئنانِ قارنْ مجموعَ SHA-256 للملفِّ المنزَّل بالمكتوبِ أعلاه (في PowerShell: <code>Get-FileHash اسم_الملف</code>).</span><span class="en">The file isn't code-signed yet, so Windows may show a SmartScreen warning ("Windows protected your PC"). Click "More info", then "Run anyway". For peace of mind, compare the SHA-256 of your download with the value above (in PowerShell: <code>Get-FileHash file_name</code>).</span></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="tint">
+<!-- ═════════ الأسئلة ═════════ -->
+<section id="faq" class="alt">
   <div class="wrap">
     <div class="sec-head"><h2><span class="ar">أسئلةٌ يطرحُها أصحابُ الصيدليات</span><span class="en">Questions pharmacy owners ask</span></h2></div>
     <div class="faq">
@@ -228,12 +331,13 @@
   </div>
 </section>
 
-<section class="on-dark final">
+<!-- ═════════ الدعوة الأخيرة ═════════ -->
+<section class="final on-dark">
   <div class="wrap">
     <h2><span class="ar">جاهزٌ للترخيص أو لديك أسئلة؟</span><span class="en">Ready for a license, or have questions?</span></h2>
     <p><span class="ar">أرسلْ لنا اسمَك واسمَ الصيدليةِ والمدينة، وسنردُّ بتفاصيلِ الترخيصِ والدعم.</span><span class="en">Send us your name, pharmacy name, and city, and we'll reply with licensing and support details.</span></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:info@foxtrading.tech?subject=%D8%B7%D9%84%D8%A8%20%D9%86%D8%B3%D8%AE%D8%A9%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%85%D9%86%20Fox%20OS&amp;body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20Fox%20OS.%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%3A%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81%3A%0A"><span class="ar">تواصل معنا</span><span class="en">Contact us</span></a>
+      <a class="btn btn-primary btn-lg" href="mailto:info@foxtrading.tech?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20Fox%20OS&amp;body=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%0A%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20%D9%84%D9%80%20Fox%20OS.%0A%0A%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%3A%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%3A%0A%D8%B1%D9%82%D9%85%20%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81%3A%0A"><span class="ar">تواصل معنا</span><span class="en">Contact us</span></a>
       <a class="mail" href="mailto:info@foxtrading.tech">info@foxtrading.tech</a>
     </div>
   </div>
@@ -243,8 +347,13 @@
 <div class="strip" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
-    <span>© 2026 Fox Trading · Fox OS 1.0.2</span>
-    <span><span class="ar">للتواصل:</span><span class="en">Contact:</span> <a href="mailto:info@foxtrading.tech">info@foxtrading.tech</a></span>
+    <span class="foot-brand"><img src="assets/img/mark.svg" alt="" width="24" height="24"> © 2026 Fox Trading · Fox OS <span data-rel="ver">1.0.3</span></span>
+    <nav class="foot-nav" aria-label="روابط">
+      <a href="#tour"><span class="ar">الشاشات</span><span class="en">Screens</span></a>
+      <a href="#download"><span class="ar">التنزيل</span><span class="en">Download</span></a>
+      <a href="#faq"><span class="ar">أسئلة</span><span class="en">FAQ</span></a>
+      <a href="mailto:info@foxtrading.tech">info@foxtrading.tech</a>
+    </nav>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>

@@ -50,4 +50,20 @@
       if (next) { e.preventDefault(); select(next, true); }
     });
   });
+
+  /* ── ترويسةٌ لاصقة: حدٌّ سفليٌّ بعد التمرير + قائمةُ الجوال ── */
+  var head = document.getElementById('head');
+  function onScroll() { head.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  var menu = document.getElementById('menu');
+  var nav = document.getElementById('nav');
+  function closeMenu() { menu.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }
+  menu.addEventListener('click', function () {
+    var open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    nav.classList.toggle('open', open);
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 })();
