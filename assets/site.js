@@ -1,7 +1,11 @@
 'use strict';
 (function () {
   var root = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var pref = null;
+  try { pref = localStorage.getItem('foxos-motion'); } catch (e) { /* تجاهُل */ }
+  var osReduces = !!(mq && mq.matches);
+  var reduce = pref === 'off' || (pref !== 'on' && osReduces);
   var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -54,6 +58,7 @@
   var trustOriginal = trust ? Array.prototype.slice.call(trust.children) : [];
   function buildMarquee() {
     if (!trust) return;
+    if (reduce) { trust.classList.add('static'); return; }
     Array.prototype.slice.call(trust.querySelectorAll('[data-clone]')).forEach(function (n) { n.remove(); });
     var seqW = 0;
     trustOriginal.forEach(function (li) { seqW += li.getBoundingClientRect().width + 14; });
@@ -70,8 +75,15 @@
       });
     }
     trust.style.setProperty('animation-duration', Math.max(24, Math.round((seqW * copies) / 2 / 45)) + 's');
+    trust.classList.add('live');
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMarquee); else window.addEventListener('load', buildMarquee);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildMarquee);
+  window.addEventListener('load', buildMarquee);
+  if (trust && window.ResizeObserver) {
+    new ResizeObserver(function () { clearTimeout(buildMarquee.t); buildMarquee.t = setTimeout(buildMarquee, 120); }).observe(trust.parentElement);
+  }
+  setTimeout(buildMarquee, 600);
+  setTimeout(buildMarquee, 2200);
   window.addEventListener('resize', function () { clearTimeout(buildMarquee.t); buildMarquee.t = setTimeout(buildMarquee, 200); });
 
   /* ───────── البطل: إضاءةٌ وميلانٌ ثلاثيُّ الأبعاد يتبعان المؤشّر ───────── */
@@ -204,4 +216,25 @@
   /* ───────── نبضةٌ على زرِّ التنزيل الرئيسيّ ───────── */
   var dlBtn = document.querySelector('#download .btn-primary');
   if (dlBtn && !reduce) dlBtn.classList.add('pulse');
+
+  /* ───────── الحركة: تنبيهٌ إن كان النظامُ يطلبُ تقليلَها + مفتاحُ تبديلٍ في التذييل ───────── */
+  function setMotion(v) { try { localStorage.setItem('foxos-motion', v); } catch (e) { /* تجاهُل */ } location.reload(); }
+  var toggle = $('motionToggle');
+  if (toggle) {
+    var label = function () { toggle.textContent = root.lang === 'en' ? (reduce ? 'Enable animations' : 'Turn animations off') : (reduce ? 'تفعيلُ الحركات' : 'إيقافُ الحركات'); };
+    label();
+    toggle.addEventListener('click', function () { setMotion(reduce ? 'on' : 'off'); });
+    new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
+  var dismissed = false;
+  try { dismissed = sessionStorage.getItem('foxos-motion-note') === '1'; } catch (e) { /* تجاهُل */ }
+  if (osReduces && pref !== 'on' && !dismissed) {
+    var note = document.createElement('div');
+    note.className = 'motion-note';
+    note.setAttribute('role', 'status');
+    note.innerHTML = '<div><span class="ar">ويندوز (أو متصفّحُك) يطلبُ تقليلَ الحركة، فالتأثيراتُ البصريةُ متوقّفةٌ في هذه الصفحة.</span><span class="en">Your system asks for reduced motion, so the page animations are paused.</span> <button type="button" id="motionOn"><span class="ar">فعّلِ الحركات</span><span class="en">Enable animations</span></button> <button type="button" class="x" id="motionX"><span class="ar">إغلاق</span><span class="en">Dismiss</span></button></div>';
+    document.body.appendChild(note);
+    $('motionOn').addEventListener('click', function () { setMotion('on'); });
+    $('motionX').addEventListener('click', function () { try { sessionStorage.setItem('foxos-motion-note', '1'); } catch (e) { /* تجاهُل */ } note.remove(); });
+  }
 })();
