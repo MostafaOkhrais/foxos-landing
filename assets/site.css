@@ -142,6 +142,20 @@ html[lang='en'] .sec-head h2 { line-height: 1.15; letter-spacing: -0.5px; }
 .steps p { color: var(--muted); margin-top: 6px; }
 .reqs { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--ink-2); font-weight: 700; }
 
+/* التنزيل */
+.dl { display: grid; gap: 0; }
+.dl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 22px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.dl li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.dl b { display: block; font: 800 1.25rem/1.5 var(--font-display); color: #fff; }
+.dl small { display: block; color: #B8C7D9; font-size: 1.02rem; }
+.dl code, .smartscreen code { font-family: Consolas, 'Courier New', monospace; font-size: 0.82rem; direction: ltr; unicode-bidi: isolate; word-break: break-all; }
+.dl code { display: block; margin-top: 6px; color: #8FA7C2; }
+.smartscreen { margin-top: 26px; padding: 18px 22px; background: rgba(255, 255, 255, 0.06); border-inline-start: 5px solid #E8A33D; border-radius: var(--radius-ui); }
+.smartscreen b { font-family: var(--font-display); color: #fff; font-weight: 800; }
+.smartscreen p { margin-top: 6px; color: #D3DEEA; font-size: 1.02rem; }
+.smartscreen code { color: #fff; background: rgba(255, 255, 255, 0.1); padding: 1px 6px; border-radius: 4px; }
+@media (max-width: 720px) { .dl li .btn { width: 100%; } }
+
 /* الأسئلة */
 .faq { max-width: 52em; }
 details { border-top: 1px solid var(--line); }
