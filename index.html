@@ -24,12 +24,14 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/boot.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fox OS","applicationCategory":"BusinessApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["ar","en"],"description":"Arabic pharmacy management software for Windows: point of sale, batch and expiry-aware inventory, accounting, and an assistant. Runs offline on your PC.","publisher":{"@type":"Organization","name":"Fox Trading","email":"info@foxtrading.tech"}}
 </script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <svg width="0" height="0" aria-hidden="true" focusable="false" class="sprite">
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 017 0"/><path d="M5 12.5a10 10 0 014-2.3"/><path d="M19 12.5a10 10 0 00-5.5-2.9"/><circle cx="12" cy="19.5" r="1"/></symbol>
@@ -72,7 +74,9 @@
 <div id="top"></div>
 
 <!-- ═════════ البطل ═════════ -->
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div><div class="orb o3" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="kicker"><svg class="ico"><use href="#i-shield"/></svg><span class="ar">للصيدليات العربية · ويندوز 10 و11</span><span class="en">For Arabic-speaking pharmacies · Windows 10 &amp; 11</span></p>
@@ -86,7 +90,7 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary btn-lg" href="#download"><svg class="ico"><use href="#i-download"/></svg><span class="ar">نزّل وجرّب 30 يومًا</span><span class="en">Download &amp; try for 30 days</span></a>
-        <a class="btn btn-quiet btn-lg" href="#tour"><span class="ar">شاهد الشاشات</span><span class="en">See the screens</span></a>
+        <a class="btn btn-ghost btn-lg" href="#tour"><span class="ar">شاهد الشاشات</span><span class="en">See the screens</span></a>
       </div>
       <p class="fine"><span class="ar">بلا بطاقةٍ ولا تسجيل. وبعدَ التجربةِ يلزمُ مفتاحُ تفعيل.</span><span class="en">No card, no sign-up. An activation key is needed after the trial.</span></p>
     </div>
@@ -99,6 +103,10 @@
       <figure class="phone">
         <img src="assets/img/dashboard-mobile.webp" width="1170" height="2532" alt="Fox OS على شاشةِ الجوال" data-alt-en="Fox OS on a phone-sized screen" loading="lazy">
       </figure>
+      <div class="chip c1" aria-hidden="true"><svg class="ico"><use href="#i-bell"/></svg><span class="ar">شراب السعال — 28 يومًا للانتهاء</span><span class="en">Cough syrup — 28 days to expiry</span></div>
+      <div class="chip c2" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg><span class="ar">تمّ حفظُ الفاتورة</span><span class="en">Invoice saved</span></div>
+      <div class="chip c3" aria-hidden="true"><svg class="ico"><use href="#i-chart"/></svg><span class="ar">مبيعاتُ اليوم ‎415 ₪</span><span class="en">Today's sales ₪415</span></div>
+      <p class="demo-cap"><span class="ar">نموذجٌ ببياناتٍ تجريبية</span><span class="en">Demo data</span></p>
       <div class="batch-tag" aria-hidden="true">
         <b><span class="ar">يصرفُ الأقدمَ صلاحيةً أولًا</span><span class="en">Dispenses the earliest expiry first</span></b>
         <small><span class="ar">الصرفُ يُراعي تاريخَ انتهاءِ كلِّ دفعة (FEFO)</span><span class="en">Every batch's expiry date drives dispensing (FEFO)</span></small>
@@ -108,8 +116,8 @@
     </div>
   </div>
 
-  <div class="wrap">
-    <ul class="trust">
+  <div class="marq" aria-label="مزايا رئيسية">
+    <ul class="trust" id="trust">
       <li><svg class="ico"><use href="#i-wifi-off"/></svg><span class="ar">يعملُ بلا إنترنت</span><span class="en">Works offline</span></li>
       <li><svg class="ico"><use href="#i-lock"/></svg><span class="ar">بياناتُك على جهازِك</span><span class="en">Your data stays on your PC</span></li>
       <li><svg class="ico"><use href="#i-cash"/></svg><span class="ar">الشيكل وضريبةُ القيمةِ المضافة</span><span class="en">ILS &amp; VAT built in</span></li>
