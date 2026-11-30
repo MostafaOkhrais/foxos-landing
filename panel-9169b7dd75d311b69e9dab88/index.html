@@ -1,0 +1,695 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>مدير تراخيص Fox OS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* التصميم: لوحةُ أدواتٍ هادئةٌ بلونَي الثعلب (برتقاليٍّ للإجراء، أزرقَ الشعار للبنية)؛ تخطيطُ عمودٍ واحدٍ يتّسعُ إلى عمودَين.
+   الخطوط: Cairo للعناوين، Tajawal للنص. الألوان كلُّها رموزٌ للفاتح والداكن. */
+:root {
+  --bg: #F4F7FB; --surface: #FFFFFF; --fg: #0B1F3A; --muted: #51627A; --line: #D5DEE8;
+  --accent: #C2490A; --accent-fg: #FFFFFF; --blue: #135C93; --sky: #E8F1F8;
+  --danger: #B42318; --ok: #1B7F4B; --warn-bg: #FFF4D6; --warn-fg: #6B4400; --ink: #0B1F3A; --ink-fg: #FFFFFF;
+  --font-display: 'Cairo', 'Segoe UI', Tahoma, sans-serif; --font-body: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #08111F; --surface: #0F1D33; --fg: #E6EEF8; --muted: #9DB0C6; --line: #223652;
+  --accent: #F08A4B; --accent-fg: #1B0E04; --blue: #6DB6F2; --sky: #16304F;
+  --danger: #FF8F86; --ok: #5DDB95; --warn-bg: #3A2B0A; --warn-fg: #FFD98A; --ink: #060D18; --ink-fg: #F2F7FD; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #08111F; --surface: #0F1D33; --fg: #E6EEF8; --muted: #9DB0C6; --line: #223652;
+  --accent: #F08A4B; --accent-fg: #1B0E04; --blue: #6DB6F2; --sky: #16304F;
+  --danger: #FF8F86; --ok: #5DDB95; --warn-bg: #3A2B0A; --warn-fg: #FFD98A; --ink: #060D18; --ink-fg: #F2F7FD; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.page { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 56px; max-width: 1180px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-block: 22px 14px; }
+.top h1 { margin: 0; font: 900 1.5rem/1.3 var(--font-display); }
+.top p { margin: 0; color: var(--muted); font-size: .93rem; }
+.badge { margin-inline-start: auto; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; background: var(--sky); color: var(--blue); }
+.badge.on { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.badge.off { background: var(--warn-bg); color: var(--warn-fg); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.tabs button { font: 700 1rem var(--font-body); padding: 10px 16px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected=true] { color: var(--fg); border-bottom-color: var(--accent); }
+.guide { margin: 0 0 18px; padding: 14px 18px; border-radius: 12px; background: var(--sky); border-inline-start: 6px solid var(--accent); display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 1.02rem; }
+.guide[hidden] { display: none; }
+.adv { margin-top: 24px; } .adv summary { cursor: pointer; font-weight: 700; color: var(--muted); padding: 8px 0; }
+.panel[hidden] { display: none; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; min-width: 0; }
+.card h2 { margin: 0 0 6px; font: 800 1.15rem/1.4 var(--font-display); }
+.card h3 { margin: 18px 0 4px; font: 800 1rem var(--font-display); }
+.hint { color: var(--muted); font-size: .92rem; margin: 0 0 10px; }
+label { display: block; font-weight: 700; margin: 12px 0 4px; font-size: .95rem; }
+input, select, textarea { width: 100%; font: inherit; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); }
+textarea { resize: vertical; font-family: Consolas, 'Courier New', monospace; font-size: .85rem; line-height: 1.5; direction: ltr; text-align: left; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 2px solid var(--fg); background: transparent; color: var(--fg); font: 700 .98rem var(--font-body); cursor: pointer; }
+.btn:hover { background: var(--fg); color: var(--bg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); margin-top: 16px; }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); color: var(--accent-fg); }
+.btn.small { min-height: 34px; padding: 0 10px; font-size: .85rem; }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover { background: var(--danger); color: var(--bg); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.msg { margin-top: 12px; font-weight: 700; min-height: 1.4em; }
+.msg.ok { color: var(--ok); } .msg.err { color: var(--danger); }
+.warn { margin: 12px 0; padding: 10px 14px; background: var(--warn-bg); color: var(--warn-fg); border-radius: 10px; font-size: .93rem; border-inline-start: 5px solid #E8A33D; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 14px 0 0; font-size: .92rem; }
+.kv dt { color: var(--muted); font-weight: 700; } .kv dd { margin: 0; word-break: break-all; direction: ltr; text-align: start; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar input { width: 240px; max-width: 100%; } .toolbar select { width: 190px; max-width: 100%; } .spacer { flex: 1; }
+.tablewrap { overflow-x: auto; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { background: var(--sky); color: var(--fg); white-space: nowrap; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: .82rem; white-space: nowrap; }
+.pill.active { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.pill.soon { background: var(--warn-bg); color: var(--warn-fg); }
+.pill.expired { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+.pill.revoked { background: var(--ink); color: var(--ink-fg); }
+tr.is-revoked td { opacity: .72; }
+.empty { color: var(--muted); text-align: center; padding: 22px; }
+.stats { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; color: var(--muted); font-size: .92rem; }
+.prose ol, .prose ul { padding-inline-start: 22px; } .prose li { margin: 6px 0; }
+code { font-family: Consolas, monospace; background: var(--sky); padding: 1px 6px; border-radius: 4px; direction: ltr; unicode-bidi: isolate; }
+.link { color: var(--blue); font-weight: 700; }
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(4, 10, 20, .6); }
+.modal[hidden] { display: none; }
+.modal > div { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 22px; max-width: 520px; width: 100%; box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .7); }
+.modal h2 { margin: 0 0 8px; font: 800 1.1rem var(--font-display); } .modal p { margin: 0 0 6px; color: var(--muted); white-space: pre-line; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style></head><body><script>(function(){var P='foxos-admin-store:';
+var db={doc:function(p){return{get:function(){var v=null;try{v=JSON.parse(localStorage.getItem(P+p)||'null')}catch(e){}return Promise.resolve({data:function(){return v||undefined}})},
+set:function(d){try{localStorage.setItem(P+p,JSON.stringify(d));return Promise.resolve()}catch(e){return Promise.reject(e)}}}}};
+var dl={save:function(o){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.data],{type:'text/plain;charset=utf-8'}));a.download=o.filename;document.body.appendChild(a);a.click();a.remove();return Promise.resolve({status:'saved'})}};
+window.claude={use:function(n){return Promise.resolve(n==='db'?db:n==='downloads'?dl:null)}};})();</script>
+<div class="page" dir="rtl" lang="ar">
+<header class="top">
+  <svg width="34" height="34" viewBox="0 0 240 240" aria-hidden="true"><g fill="#135C93"><path d="M62.4 28.8L98.4 67.2L58.8 96Z"/><path d="M177.6 28.8L141.6 67.2L181.2 96Z"/><path d="M38.4 141.6L79.2 124.8L99.6 132L109.7 192L100.8 199.2L85.2 174Z"/><path d="M201.6 141.6L160.8 124.8L140.4 132L130.3 192L139.2 199.2L154.8 174Z"/><path d="M109.7 192L130.3 192L120 212.4Z"/><path d="M98.4 67.2L141.6 67.2L181.2 96L160.8 124.8L140.4 132L130.3 192L109.7 192L99.6 132L79.2 124.8L58.8 96Z" fill-opacity=".9"/></g></svg>
+  <div><h1>مدير تراخيص Fox OS</h1><p>من هنا تعطي العميلَ مفتاحَ تشغيلٍ، أو توقفُ مفتاحًا. الصفحةُ خاصّةٌ بك فقط.</p></div>
+  <div class="badge off" id="keyState" role="status">المفتاحُ الخاصُّ غيرُ محمَّل</div>
+</header>
+<div class="warn" id="storeWarn" hidden></div>
+<div class="guide" id="guide">
+  <span id="guideFirst"><b>ابدأ من هنا:</b> احفظْ مفتاحَك السرّيَّ مرّةً واحدةً في «الخزنة» وبعدها لن تلصقَه ثانيةً. <button class="btn small" id="goKeys" type="button">إعدادُ الخزنة</button></span>
+  <span id="guideOpenWrap" hidden><b>افتحِ الخزنة:</b> <input id="guidePass" type="password" autocomplete="current-password" placeholder="كلمةُ السرّ" style="width:200px"> <button class="btn small" id="guideOpen" type="button">فتح</button> <span class="msg" id="guideMsg" role="status"></span></span>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="الأقسام">
+  <button role="tab" id="t-issue" aria-controls="p-issue" aria-selected="true">➕ عميلٌ جديد</button>
+  <button role="tab" id="t-customers" aria-controls="p-customers" aria-selected="false" tabindex="-1">👥 عملائي</button>
+  <button role="tab" id="t-revoke" aria-controls="p-revoke" aria-selected="false" tabindex="-1">⛔ نشرُ الإيقاف</button>
+  <button role="tab" id="t-keys" aria-controls="p-keys" aria-selected="false" tabindex="-1">🔑 المفتاحُ السرّي</button>
+</nav>
+
+<main>
+<section id="p-issue" role="tabpanel" aria-labelledby="t-issue" class="panel">
+  <div class="grid2">
+    <div class="card">
+      <h2>الخطوة 1: رمزُ جهازِ العميل</h2>
+      <p class="hint">اطلبْ من العميلِ: يفتحُ البرنامجَ ← الصفحةَ الرئيسية ← «تفعيل الرخصة» ← «نسخ البصمة»، ثم يرسلُ لك ما نسخَه (عبر واتساب مثلًا). الصقْه هنا.</p>
+      <label for="fp">الصقِ الرمزَ هنا</label>
+      <textarea id="fp" rows="8" spellcheck="false" placeholder='{"hostname":"…","mac":"…","cpu":"…","arch":"x64","platform":"win32"}'></textarea>
+      <div class="msg" id="fpMsg" role="status"></div>
+    </div>
+    <div class="card">
+      <h2>الخطوة 2: بياناتُ العميل</h2>
+      <label for="customer">اسمُ العميل / الصيدلية</label>
+      <input id="customer" type="text" maxlength="120" autocomplete="off">
+      <div class="row">
+        <div><label for="plan">نوعُ الاشتراك</label>
+          <select id="plan"><option value="standard">عاديّ</option><option value="professional">احترافيّ</option><option value="trial">تمديدُ فترةِ التجربةِ فقط</option></select></div>
+        <div><label for="days">مدّةُ الاشتراك</label>
+          <select id="days"><option value="14">14 يومًا</option><option value="30">30 يومًا</option><option value="90">90 يومًا</option><option value="180">180 يومًا</option><option value="365" selected>سنة (365)</option><option value="730">سنتان (730)</option><option value="custom">تاريخٌ محدّد…</option></select></div>
+      </div>
+      <div id="customWrap" hidden><label for="expires">تاريخُ الانتهاء</label><input id="expires" type="date"></div>
+      <label for="notes">ملاحظات (تُحفَظُ في سجلِّك فقط)</label>
+      <input id="notes" type="text" maxlength="200" autocomplete="off" placeholder="الهاتف، المدينة، رقمُ الفاتورة…">
+      <div class="warn" id="trialWarn" hidden>هذا الخيارُ للعميلِ الذي لم يشترِ بعد. إن كان قد اشترى فلا تستعملْه لأنه يستبدلُ اشتراكَه بمدّةٍ أقصر.</div>
+      <button class="btn primary" id="issueBtn" type="button">الخطوة 3: أنشئْ مفتاحَ التشغيل</button>
+      <div class="msg" id="issueMsg" role="status"></div>
+    </div>
+  </div>
+  <div class="card" id="resultCard" hidden>
+    <h2>✅ جاهز! هذا مفتاحُ العميل</h2>
+    <p class="hint">اضغطْ «نسخ» وأرسلْه للعميلِ. يلصقُه في نفسِ نافذةِ «تفعيل الرخصة». يعملُ على جهازِه هو فقط.</p>
+    <textarea id="keyOut" rows="5" readonly></textarea>
+    <div class="actions"><button class="btn" id="copyBtn" type="button">نسخ</button><button class="btn" id="dlBtn" type="button">حفظٌ كملفّ</button></div>
+    <dl class="kv" id="resultMeta"></dl>
+  </div>
+</section>
+
+<section id="p-customers" role="tabpanel" aria-labelledby="t-customers" class="panel" hidden>
+  <div class="card">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="بحثٌ بالاسم أو الملاحظات…" aria-label="بحث">
+      <select id="filter" aria-label="تصفية"><option value="all">الكل</option><option value="active">فعّالة</option><option value="soon">تنتهي خلال 30 يومًا</option><option value="expired">منتهية</option><option value="revoked">موقوفة</option></select>
+      <span class="spacer"></span>
+      <button class="btn small" id="exportJson" type="button">نسخةٌ احتياطية</button>
+      <button class="btn small" id="exportCsv" type="button">تصديرٌ لإكسل</button>
+      <label class="btn small" style="cursor:pointer">استيراد<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <div class="tablewrap"><table id="tbl"><thead><tr><th>العميل</th><th>النوع</th><th>أُصدِر</th><th>ينتهي</th><th>الحالة</th><th>رمزُ الجهاز</th><th>ملاحظات</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="emptyMsg" hidden>لا يوجدُ عملاءُ بعد. اضغطْ «عميلٌ جديد» لإضافةِ أولِ عميل.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section id="p-revoke" role="tabpanel" aria-labelledby="t-revoke" class="panel" hidden>
+  <div class="card">
+    <h2>نشرُ الإيقاف</h2>
+    <p class="hint">حين تضغطُ «إيقاف» لعميلٍ يُسجَّلُ الإيقافُ هنا فقط. <b>يُنشَرُ تلقائيًّا</b> إن كانت الخزنةُ مفتوحةً وفيها رمزُ GitHub، وإلا اتّبعِ الخطواتِ أدناه. بعدَ النشرِ يُمنَعُ العميلُ من الدخولِ خلالَ نحوِ نصفِ ساعةٍ، بشرطِ أن يكونَ جهازُه متّصلًا بالإنترنت.</p>
+    <div class="warn" id="pubWarn" hidden><b>⚠ لم يُنشَرْ بعد!</b> العميلُ ما زالَ يستطيعُ الدخول. أكملِ الخطواتِ أدناه.</div>
+    <div class="stats" id="revStats"></div>
+    <div class="tablewrap"><table id="revTbl"><thead><tr><th>نطاقُ الإيقاف</th><th>الرمز</th><th>العميل</th><th>تاريخُ الإيقاف</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="empty" id="revEmpty" hidden>لا يوجدُ أحدٌ موقوف. لإيقافِ عميل: ادخلْ «عملائي» واضغطْ «إيقاف» بجانبِ اسمِه.</p>
+    <div class="actions">
+      <button class="btn primary" id="revExport" type="button">انشرِ الآن</button>
+      <label class="btn" style="cursor:pointer;margin-top:16px">استرجاعُ قائمةٍ قديمة<input id="revImport" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <div class="msg" id="revMsg" role="status"></div>
+    <h3>إن لم يكن النشرُ التلقائيُّ مفعَّلًا</h3>
+    <ol class="prose">
+      <li>اضغطْ <b>«انشرِ الآن»</b> أعلاه لتنزيلِ ملفٍّ اسمُه <code>revocations.json</code>.</li>
+      <li>افتحْ <a class="link" href="https://github.com/MostafaOkhrais/foxos-landing/upload/main" target="_blank" rel="noopener">هذه الصفحة</a> (سجِّلِ الدخولَ إلى GitHub إن طلبَ)، واسحبِ الملفَّ إليها، ثم اضغطْ الزرَّ الأخضرَ «Commit changes».</li>
+      <li>انتهى. بعدَ دقيقةٍ يصيرُ الإيقافُ ساريًا.</li>
+    </ol>
+    <p class="hint">لإعادةِ عميلٍ موقوفٍ: اضغطْ «رفعُ الإيقاف» بجانبِ اسمِه، ثم كرِّرِ الخطوات.</p>
+  </div>
+</section>
+
+<section id="p-keys" role="tabpanel" aria-labelledby="t-keys" class="panel" hidden>
+  <div class="grid2">
+    <div class="card">
+      <h2>المفتاحُ السرّي</h2>
+      <p class="hint">هو ملفٌّ (أو نصٌّ) يملكُه أنتَ وحدَك، وبه تُوقِّعُ المفاتيحَ. لا يُحفَظُ في الصفحة: تحمِّلُه كلَّ مرّةٍ تفتحُها وينمسحُ عند الإغلاق.</p>
+      <label for="privIn">الصقِ نصَّ المفتاحِ هنا</label>
+      <textarea id="privIn" rows="4" spellcheck="false" autocomplete="off"></textarea>
+      <label class="btn" style="cursor:pointer;margin-top:10px">أو اخترْ ملفَّ المفتاحِ من جهازِك<input id="privFile" type="file" hidden></label>
+      <div class="actions"><button class="btn primary" id="loadKey" type="button">تحميلُ المفتاح</button><button class="btn" id="clearKey" type="button" style="margin-top:16px">إزالةُ المفتاح</button></div>
+      <div class="msg" id="keyMsg" role="status"></div>
+      <dl class="kv" id="keyMeta"></dl>
+    </div>
+    <div class="card" id="vaultCard">
+      <h2>🔐 الخزنة (يوفّرُ عليك كلَّ شيء)</h2>
+      <p class="hint">احفظْ المفتاحَ السرّيَّ مشفَّرًا بكلمةِ سرٍّ تختارُها أنت. بعدها تكتبُ كلمةَ السرِّ فقط عند فتحِ الصفحة. لا أحدَ يستطيعُ قراءتَه بدونِها (حتى لو رأى قاعدةَ البيانات)، وإن نسيتَها فاستعملْ نسختَك الأصلية.</p>
+      <div class="msg" id="vaultState"></div>
+      <label for="vaultPass">كلمةُ سرِّ الخزنة</label>
+      <input id="vaultPass" type="password" autocomplete="new-password">
+      <h3>النشرُ التلقائيّ (اختياريّ لكنه موصى به)</h3>
+      <p class="hint">لكي يُنشَرَ الإيقافُ بضغطةِ «إيقاف» دونَ أيِّ خطوةٍ يدوية: أنشئْ «رمزَ وصول» من <a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">هذه الصفحة</a>: سمِّه Fox، اختر <b>Only select repositories ← foxos-landing</b>، وفي Permissions اجعلْ <b>Contents = Read and write</b>، ثم Generate والصقْ الرمزَ هنا.</p>
+      <label for="ghToken">رمزُ GitHub</label>
+      <input id="ghToken" type="password" autocomplete="off" dir="ltr" placeholder="github_pat_…">
+      <div class="actions"><button class="btn primary" id="vaultSave" type="button">حفظٌ في الخزنة</button><button class="btn" id="vaultOpen" type="button" style="margin-top:16px">فتحُ الخزنة</button><button class="btn danger" id="vaultWipe" type="button" style="margin-top:16px">مسح</button></div>
+      <div class="msg" id="vaultMsg" role="status"></div>
+    </div>
+    <div class="card">
+      <h2>إنشاءُ زوجِ مفاتيحَ جديد</h2>
+      <div class="warn">إنشاءُ زوجٍ جديدٍ يعني أنّ <b>المفاتيحَ القديمةَ لن تُقبَلَ</b> في أيِّ نسخةٍ تُبنى بالمفتاحِ العامِّ الجديد. استعملْه فقط إن فقدتَ المفتاحَ الخاصَّ القديم.</div>
+      <button class="btn" id="genKey" type="button">إنشاء زوجٍ جديد</button>
+      <div id="genOut" hidden>
+        <label for="genPriv">المفتاحُ الخاصّ (احفظْه الآن — لن يُعرَضَ ثانيةً)</label>
+        <textarea id="genPriv" rows="3" readonly></textarea>
+        <div class="actions"><button class="btn small" id="genDl" type="button">حفظٌ كملفّ</button></div>
+        <label for="genPub">المفتاحُ العامّ (يوضَعُ في الخادم: <code>LICENSE_PUBLIC_KEY_B64</code>)</label>
+        <textarea id="genPub" rows="2" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<details class="adv"><summary>أدواتٌ متقدّمة (لا تحتاجُها عادةً)</summary>
+<div class="card"><h2>التحقّقُ من مفتاح</h2>
+    <label for="vKey">مفتاحُ التفعيل</label><textarea id="vKey" rows="3" spellcheck="false"></textarea>
+    <label for="vPub">المفتاحُ العامّ (اتركْه فارغًا عادةً)</label><input id="vPub" type="text" dir="ltr" spellcheck="false">
+    <button class="btn primary" id="vBtn" type="button">تحقّق</button><div class="msg" id="vMsg" role="status"></div><dl class="kv" id="vMeta"></dl></div></details></main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div><h2 id="modalTitle"></h2><p id="modalText"></p><div class="actions" id="modalActions"></div></div></div>
+</div>
+<script>'use strict';
+/**
+ * Fox OS — نواةُ إصدارِ التراخيص (للمزوِّد فقط).
+ * تعملُ في المتصفّحِ وفي Node 20+ بالاعتمادِ على WebCrypto (Ed25519) — نفسُ الشيفرةِ في الواجهةِ والسطرِ الأوامريّ.
+ * الصيغةُ مطابقةٌ تمامًا لما يتحقّقُ منه الخادمُ (licensing/payload.ts + license.ts ⟶ activate):
+ *   مفتاحُ التفعيل = base64(payloadJson) + "." + base64(Ed25519(payloadJson))
+ *   payload = { v:1, type, issued_at, expires_at, fingerprint:{hostname,mac,cpu,arch,platform}, last_seen_ts } بمفاتيحَ مرتّبة.
+ */
+(function (root) {
+  const subtle = (root.crypto && root.crypto.subtle) || null;
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const SPKI_PREFIX = Uint8Array.from([0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00]);
+  const PKCS8_PREFIX = Uint8Array.from([0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20]);
+  /** المفتاحُ العامُّ المضمَّنُ حاليًّا في البرنامج (keys.ts) — لمقارنةِ المفتاحِ الخاصِّ الذي تحمّلُه. */
+  const APP_EMBEDDED_PUBLIC_KEY = 'MCowBQYDK2VwAyEAIVf2WhQXl+YpR82KsAFebC8ErzTU1zDx3eGkRA9ndkQ=';
+  const FP_KEYS = ['hostname', 'mac', 'cpu', 'arch', 'platform'];
+
+  function b64(bytes) {
+    let s = '';
+    const u = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+    return btoa(s);
+  }
+  function unb64(str) {
+    const clean = String(str).replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+    const s = atob(clean + '='.repeat((4 - (clean.length % 4)) % 4));
+    const u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  const concat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; };
+  const startsWith = (u, p) => p.every((v, i) => u[i] === v);
+
+  function canonicalJson(value) {
+    if (value === null || typeof value !== 'object') return JSON.stringify(value);
+    if (Array.isArray(value)) return '[' + value.map(canonicalJson).join(',') + ']';
+    return '{' + Object.keys(value).sort().map((k) => JSON.stringify(k) + ':' + canonicalJson(value[k])).join(',') + '}';
+  }
+
+  /** يقبلُ PEM (PKCS8) أو base64 لـPKCS8 DER أو بذرةً خامًّا 32 بايت (base64). */
+  function privateKeyBytes(text) {
+    const t = String(text || '').trim();
+    if (!t) throw new Error('الصقْ المفتاحَ الخاصّ أولًا');
+    const body = t.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+    let raw;
+    try { raw = unb64(body); } catch { throw new Error('المفتاحُ الخاصُّ ليس base64/PEM صالحًا'); }
+    if (raw.length === 32) return concat(PKCS8_PREFIX, raw);
+    if (raw.length === 48 && startsWith(raw, PKCS8_PREFIX)) return raw;
+    throw new Error('صيغةُ المفتاحِ الخاصِّ غيرُ مدعومة (المتوقَّع Ed25519 بصيغةِ PKCS8 أو بذرةٍ من 32 بايت)');
+  }
+  async function importPrivateKey(text) {
+    if (!subtle) throw new Error('WebCrypto غيرُ متاح في هذا المتصفّح');
+    try {
+      return await subtle.importKey('pkcs8', privateKeyBytes(text), { name: 'Ed25519' }, true, ['sign']);
+    } catch (e) {
+      if (/Ed25519|algorithm|not supported/i.test(String(e && e.message))) throw new Error('متصفّحُك لا يدعمُ Ed25519 — استعملْ Edge/Chrome حديثًا أو سطرَ الأوامر (license-cli.cjs)');
+      throw e;
+    }
+  }
+  async function publicKeyOf(privateKey) {
+    const jwk = await subtle.exportKey('jwk', privateKey);
+    return b64(concat(SPKI_PREFIX, unb64(jwk.x)));
+  }
+  async function generateKeyPair() {
+    const kp = await subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+    const priv = new Uint8Array(await subtle.exportKey('pkcs8', kp.privateKey));
+    const pub = new Uint8Array(await subtle.exportKey('spki', kp.publicKey));
+    return { privateKeyPkcs8: b64(priv), publicKeySpki: b64(pub) };
+  }
+
+  /** يقبلُ نصَّ البصمةِ كما يعرضُه البرنامجُ، أو ردَّ /api/license/fingerprint كاملًا. */
+  function parseFingerprint(text) {
+    let obj;
+    try { obj = JSON.parse(String(text || '').trim()); } catch { throw new Error('بصمةُ الجهازِ ليست JSON صالحًا — انسخْها كما هي من البرنامج'); }
+    if (obj && obj.fingerprint && typeof obj.fingerprint === 'object') obj = obj.fingerprint;
+    if (!obj || typeof obj !== 'object') throw new Error('بصمةٌ غيرُ صالحة');
+    const fp = {};
+    for (const k of FP_KEYS) fp[k] = String(obj[k] ?? '').trim();
+    if (!fp.mac) throw new Error('البصمةُ بلا MAC — الخادمُ يرفضُها (المطابقةُ تشترطُ MAC)');
+    const filled = FP_KEYS.filter((k) => fp[k]).length;
+    if (filled < 3) throw new Error('البصمةُ ناقصة (يلزمُ 3 حقولٍ على الأقل من الخمسة)');
+    return fp;
+  }
+
+  const isoOf = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  function buildPayload({ type, issuedAtMs, expiresAtMs, fingerprint }) {
+    if (!type || !/^[a-z][a-z0-9_-]{1,31}$/.test(type)) throw new Error('نوعُ الرخصةِ غيرُ صالح (أحرفٌ إنجليزيةٌ صغيرةٌ وأرقام)');
+    if (!(expiresAtMs > issuedAtMs)) throw new Error('تاريخُ الانتهاءِ يجبُ أن يكونَ بعدَ الإصدار');
+    const payload = { v: 1, type, issued_at: isoOf(issuedAtMs), expires_at: isoOf(expiresAtMs), fingerprint, last_seen_ts: 0 };
+    return { payload, bytes: canonicalJson(payload) };
+  }
+
+  async function issue({ privateKey, fingerprint, type, days, expiresAtMs, nowMs }) {
+    const issuedAtMs = nowMs ?? Date.now();
+    const exp = expiresAtMs ?? issuedAtMs + Math.round(Number(days) * 864e5);
+    if (!Number.isFinite(exp)) throw new Error('حدّدْ مدّةَ الرخصةِ بالأيام أو تاريخَ الانتهاء');
+    const { payload, bytes } = buildPayload({ type, issuedAtMs, expiresAtMs: exp, fingerprint });
+    const sig = new Uint8Array(await subtle.sign({ name: 'Ed25519' }, privateKey, enc.encode(bytes)));
+    return { payload, payloadBytes: bytes, signature: b64(sig), key: b64(enc.encode(bytes)) + '.' + b64(sig) };
+  }
+
+  async function verifyKey(key, publicKeySpkiB64) {
+    try {
+      const [p, s] = String(key || '').trim().split('.');
+      if (!p || !s) return { ok: false, error: 'المفتاحُ يجبُ أن يكونَ بصيغةِ payload.signature' };
+      const bytes = dec.decode(unb64(p));
+      const payload = JSON.parse(bytes);
+      const pub = await subtle.importKey('spki', unb64(publicKeySpkiB64), { name: 'Ed25519' }, false, ['verify']);
+      const ok = await subtle.verify({ name: 'Ed25519' }, pub, unb64(s), enc.encode(bytes));
+      return { ok, payload, error: ok ? null : 'التوقيعُ لا يطابقُ المفتاحَ العامّ' };
+    } catch (e) {
+      return { ok: false, error: 'تعذّرتِ القراءة: ' + (e && e.message) };
+    }
+  }
+
+
+  /** SHA-256 (hex) لحمولةِ المفتاح — هو «معرِّفُ» المفتاحِ في قائمةِ الإيقاف ويطابقُ ما يحسبُه البرنامجُ. */
+  async function keyId(keyOrPayloadBytes) {
+    let bytes = String(keyOrPayloadBytes || '');
+    if (bytes.includes('.') && !bytes.trim().startsWith('{')) bytes = dec.decode(unb64(bytes.split('.')[0]));
+    const h = new Uint8Array(await subtle.digest('SHA-256', enc.encode(bytes)));
+    return Array.from(h).map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  /** SHA-256 لبصمةِ الجهاز بنفسِ صيغةِ الخادم (fingerprintHash). */
+  async function fingerprintHash(fp) {
+    const s = FP_KEYS.map((k) => String(fp[k] ?? '').trim().toLowerCase()).join('|');
+    const h = new Uint8Array(await subtle.digest('SHA-256', enc.encode(s)));
+    return Array.from(h).map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  /**
+   * يوقّعُ قائمةَ إيقاف: { v:1, seq, issued_at, entries:[{id?|fp?, at}], sig }.
+   * seq يجبُ أن يزيدَ في كلِّ نشر (يرفضُ البرنامجُ الأقدم). الإدخالُ بالمعرّف يوقفُ مفتاحًا واحدًا؛ وبـfp يوقفُ كلَّ مفاتيحِ/تجربةِ ذلك الجهاز.
+   */
+  async function signRevocations({ privateKey, seq, entries, nowMs }) {
+    const clean = (entries || []).map((e) => {
+      const o = { at: e.at || isoOf(nowMs ?? Date.now()) };
+      if (e.id) o.id = String(e.id).toLowerCase();
+      if (e.fp) o.fp = String(e.fp).toLowerCase();
+      if (!o.id && !o.fp) throw new Error('كلُّ مدخلٍ يحتاجُ id أو fp');
+      return o;
+    });
+    const body = { v: 1, seq: Number(seq), issued_at: isoOf(nowMs ?? Date.now()), entries: clean };
+    if (!Number.isInteger(body.seq) || body.seq < 1) throw new Error('seq يجبُ أن يكونَ عددًا صحيحًا موجبًا');
+    const sig = new Uint8Array(await subtle.sign({ name: 'Ed25519' }, privateKey, enc.encode(canonicalJson(body))));
+    return { ...body, sig: b64(sig) };
+  }
+  async function verifyRevocations(env, publicKeySpkiB64) {
+    try {
+      if (!env || env.v !== 1 || !Number.isInteger(env.seq) || !Array.isArray(env.entries) || typeof env.sig !== 'string') return false;
+      const pub = await subtle.importKey('spki', unb64(publicKeySpkiB64), { name: 'Ed25519' }, false, ['verify']);
+      return await subtle.verify({ name: 'Ed25519' }, pub, unb64(env.sig), enc.encode(canonicalJson({ v: env.v, seq: env.seq, issued_at: env.issued_at, entries: env.entries })));
+    } catch { return false; }
+  }
+
+  const api = { keyId, fingerprintHash, signRevocations, verifyRevocations, b64, unb64, canonicalJson, importPrivateKey, publicKeyOf, generateKeyPair, parseFingerprint, buildPayload, issue, verifyKey, isoOf, APP_EMBEDDED_PUBLIC_KEY, FP_KEYS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.LicenseCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>'use strict';
+(function () {
+  const C = window.LicenseCore;
+  const $ = (id) => document.getElementById(id);
+  const STORE = 'foxos-license-registry-v1';
+  let privateKey = null;
+  let publicKey = '';
+
+  /* ── تبويبات ── */
+  const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+  function selectTab(t) {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      const p = $(x.getAttribute('aria-controls'));
+      p.hidden = !on;
+      p.classList.toggle('active', on);
+    });
+    if (t.id === 't-customers') renderTable();
+    if (t.id === 't-revoke') renderRev();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowLeft' ? tabs[(i + 1) % tabs.length] : e.key === 'ArrowRight' ? tabs[(i - 1 + tabs.length) % tabs.length] : null;
+      if (n) { e.preventDefault(); selectTab(n); n.focus(); }
+    });
+  });
+
+  const say = (el, text, kind) => { el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); };
+  const kv = (el, pairs) => { el.replaceChildren(); pairs.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; el.append(dt, dd); }); };
+  let DL = null;
+  const download = (name, text) => DL ? DL.save({ filename: name, data: text }).catch((e) => { if (!e || e.code !== 'declined') alert('تعذّر الحفظ: ' + (e && e.message || e)); }) : alert('الحفظُ كملفٍّ غيرُ متاحٍ هنا — انسخِ النصَّ يدويًّا.');
+  const modal = (title, text, btns) => new Promise((res) => { $('modalTitle').textContent = title; $('modalText').textContent = text; const a = $('modalActions'); a.replaceChildren(); btns.forEach(([label, val, cls]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (cls || ''); b.textContent = label; b.addEventListener('click', () => { $('modal').hidden = true; res(val); }); a.append(b); }); $('modal').hidden = false; a.firstChild.focus(); });
+  const confirmX = (title, text) => modal(title, text, [['متابعة', true, 'primary'], ['إلغاء', false]]);
+  const alert = (t) => { modal('تنبيه', t, [['حسنًا', true]]); };
+
+  /* ── السجلّ (db) ── */
+  let DB = null, MEM = { licenses: [], rev: { seq: 0, entries: [], published: '' } };
+  const persist = () => { if (!DB) return; clearTimeout(persist.t); persist.t = setTimeout(() => DB.doc('store/main').set(MEM).catch((e) => { const w = $('storeWarn'); w.hidden = false; w.textContent = 'تعذّر الحفظُ في قاعدةِ البيانات: ' + (e && e.message || e) + ' — صدِّرْ نسخةً احتياطيةً.'; }), 150); };
+  const load = () => MEM.licenses;
+  const save = (list) => { MEM.licenses = list; persist(); };
+  const loadRev = () => MEM.rev;
+  const saveRev = (r) => { MEM.rev = r; persist(); };
+  const revDigest = (r) => JSON.stringify(r.entries.map((e) => [e.id || '', e.fp || '']).sort());
+  const revokedEntryOf = (rec) => loadRev().entries.find((e) => (e.id && e.id === rec.key_id) || (e.fp && e.fp === rec.fp_hash));
+  const statusOf = (rec) => {
+    if (revokedEntryOf(rec)) return 'revoked';
+    const left = (Date.parse(rec.expires_at) - Date.now()) / 864e5;
+    return left <= 0 ? 'expired' : left <= 30 ? 'soon' : 'active';
+  };
+  const STATUS_LABEL = { active: 'فعّالة', soon: 'تنتهي قريبًا', expired: 'منتهية', revoked: 'موقوفة' };
+  const PLAN_LABEL = { standard: 'قياسية', professional: 'احترافية', trial: 'تمديد تجربة' };
+  const fpHash = async (fp) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(C.FP_KEYS.map((k) => String(fp[k] || '').trim().toLowerCase()).join('|'))); return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, '0')).join(''); };
+
+  async function renderTable() {
+    { const L = load(); let ch = false; for (const r of L) if (!r.key_id) { r.key_id = await C.keyId(r.key); ch = true; } if (ch) save(L); }
+    const q = $('search').value.trim().toLowerCase();
+    const f = $('filter').value;
+    const all = load().sort((a, b) => Date.parse(b.issued_at) - Date.parse(a.issued_at));
+    const rows = all.filter((r) => (f === 'all' || statusOf(r) === f) && (!q || (r.customer + ' ' + (r.notes || '')).toLowerCase().includes(q)));
+    const tb = document.querySelector('#tbl tbody');
+    tb.replaceChildren();
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      if (statusOf(r) === 'revoked') tr.className = 'is-revoked';
+      const cell = (t, cls) => { const td = document.createElement('td'); if (cls) { const s = document.createElement('span'); s.className = cls; s.textContent = t; td.append(s); } else td.textContent = t; return td; };
+      const st = statusOf(r);
+      tr.append(cell(r.customer || '—'), cell(PLAN_LABEL[r.type] || r.type), cell(r.issued_at.slice(0, 10)), cell(r.expires_at.slice(0, 10)), cell(STATUS_LABEL[st], 'pill ' + st), cell((r.fp_hash || '').slice(0, 10)), cell(r.notes || ''));
+      const act = document.createElement('td');
+      const mk = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small ' + (cls || ''); b.textContent = label; b.addEventListener('click', fn); return b; };
+      act.append(
+        mk('تجديد', '', () => { $('customer').value = r.customer; $('notes').value = r.notes || ''; $('plan').value = r.type === 'trial' ? 'standard' : r.type; $('fp').value = JSON.stringify(r.fingerprint, null, 2); selectTab($('t-issue')); }),
+        document.createTextNode(' '),
+        mk('المفتاح', '', () => { navigator.clipboard.writeText(r.key).then(() => alert('نُسخَ مفتاحُ التفعيل'), () => { $('keyOut').value = r.key; $('resultCard').hidden = false; selectTab($('t-issue')); }); }),
+        document.createTextNode(' '),
+        document.createTextNode(' '),
+        statusOf(r) === 'revoked'
+          ? mk('إعادة تفعيل', '', () => { const rv = loadRev(); rv.entries = rv.entries.filter((e) => !((e.id && e.id === r.key_id) || (e.fp && e.fp === r.fp_hash))); saveRev(rv); renderTable(); renderRev(); selectTab($('t-revoke')); autoPublish(); })
+          : mk('إيقاف', 'danger', () => revokeRecord(r)),
+        document.createTextNode(' '),
+        mk('حذف', 'danger', async () => { if (await confirmX('حذفُ السجلّ', 'حذفُ السجلِّ من القائمةِ فقط (لا يُبطلُ المفتاحَ عندَ العميل).')) { save(load().filter((x) => x.id !== r.id)); renderTable(); } })
+      );
+      tr.append(act); tb.append(tr);
+    });
+    $('emptyMsg').hidden = rows.length > 0;
+    const c = (s) => all.filter((x) => statusOf(x) === s).length;
+    $('stats').textContent = `الإجمالي ${all.length} · فعّالة ${c('active')} · تنتهي خلال 30 يومًا ${c('soon')} · منتهية ${c('expired')} · موقوفة ${c('revoked')}`;
+  }
+  ['search', 'filter'].forEach((id) => $(id).addEventListener('input', renderTable));
+  $('exportJson').addEventListener('click', () => download('foxos-licenses-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(load(), null, 2)));
+  $('exportCsv').addEventListener('click', () => {
+    const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = '﻿' + ['العميل,النوع,أُصدر,ينتهي,الحالة,بصمة الجهاز,ملاحظات'].concat(load().map((r) => [r.customer, r.type, r.issued_at, r.expires_at, STATUS_LABEL[statusOf(r)], r.fp_hash, r.notes].map(esc).join(','))).join('\n');
+    download('foxos-licenses.csv', csv, 'csv');
+  });
+  $('importFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!Array.isArray(data)) throw new Error('الملفُّ ليس قائمة');
+      const cur = load(); const ids = new Set(cur.map((x) => x.id));
+      const add = data.filter((x) => x && x.id && x.key && x.expires_at && !ids.has(x.id));
+      save(cur.concat(add)); renderTable(); alert(`أُضيف ${add.length} سجلًّا (تخطّي ${data.length - add.length})`);
+    } catch (err) { alert('تعذّر الاستيراد: ' + err.message); }
+    e.target.value = '';
+  });
+
+  /* ── إيقاف المفاتيح ── */
+  async function revokeRecord(r) {
+    const scope = await modal('إيقافُ مفتاحِ «' + (r.customer || '') + '»', 'سيُمنَعُ صاحبُه من دخولِ النظامِ بمجرّدِ نشرِ القائمةِ وجلبِ البرنامجِ لها.\nاختر نطاقَ الإيقاف:', [['هذا المفتاحُ فقط', 'key', 'danger'], ['الجهازُ كلُّه (كلُّ مفاتيحِه وتجربتِه)', 'dev', 'danger'], ['إلغاء', null]]);
+    if (!scope) return;
+    const whole = scope === 'dev';
+    const rv = loadRev();
+    const e = whole ? { fp: r.fp_hash, at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), name: r.customer } : { id: r.key_id, at: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'), name: r.customer };
+    rv.entries.push(e); saveRev(rv); renderTable(); renderRev(); selectTab($('t-revoke')); autoPublish();
+  }
+  function renderRev() {
+    const rv = loadRev();
+    const tb = document.querySelector('#revTbl tbody'); tb.replaceChildren();
+    rv.entries.forEach((e) => {
+      const tr = document.createElement('tr');
+      const td = (t) => { const d = document.createElement('td'); d.textContent = t; return d; };
+      tr.append(td(e.fp ? 'الجهازُ كلُّه' : 'مفتاحٌ واحد'), td((e.id || e.fp || '').slice(0, 16) + '…'), td(e.name || '—'), td((e.at || '').slice(0, 10)));
+      const act = document.createElement('td');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = 'رفعُ الإيقاف';
+      b.addEventListener('click', () => { const r2 = loadRev(); r2.entries = r2.entries.filter((x) => !(x.at === e.at && x.id === e.id && x.fp === e.fp)); saveRev(r2); renderRev(); renderTable(); autoPublish(); });
+      act.append(b); tr.append(act); tb.append(tr);
+    });
+    $('revEmpty').hidden = rv.entries.length > 0;
+    const dirty = revDigest(rv) !== rv.published;
+    $('pubWarn').hidden = !dirty;
+    $('revStats').textContent = 'موقوفة: ' + rv.entries.length + ' · آخرُ رقمِ نشرٍ (seq): ' + rv.seq;
+  }
+  $('revExport').addEventListener('click', async () => {
+    try {
+      if (!privateKey) throw new Error('افتحِ الخزنةَ أولًا (أو حمِّلِ المفتاحَ السرّيَّ من تبويبِ «المفتاحُ السرّي»).');
+      if (publicKey !== C.APP_EMBEDDED_PUBLIC_KEY && !(await confirmX('المفتاحُ لا يطابقُ البرنامج', 'قائمةٌ موقَّعةٌ بهذا المفتاحِ لن يقبلَها البرنامجُ الحالي. متابعة؟'))) return;
+      say($('revMsg'), 'جارٍ التوقيعُ والنشر…');
+      const rv = loadRev();
+      const env = await C.signRevocations({ privateKey, seq: rv.seq + 1, entries: rv.entries.map((e) => (e.id ? { id: e.id, at: e.at } : { fp: e.fp, at: e.at })) });
+      rv.seq = env.seq;
+      if (ghToken) {
+        try { await ghPublish(env); rv.published = revDigest(rv); saveRev(rv); renderRev(); say($('revMsg'), 'نُشِرَ الإيقافُ تلقائيًّا ✓ (seq ' + env.seq + ') — يسري على أجهزةِ العملاءِ خلالَ دقائق.', 'ok'); return; }
+        catch (e) { saveRev(rv); say($('revMsg'), 'تعذّر النشرُ التلقائيّ: ' + e.message + ' — نزّلنا لك الملفَّ لترفعَه يدويًّا.', 'err'); download('revocations.json', JSON.stringify(env, null, 2)); return; }
+      }
+      rv.published = revDigest(rv); saveRev(rv); renderRev();
+      download('revocations.json', JSON.stringify(env, null, 2));
+      say($('revMsg'), 'وُقِّعَت القائمةُ (seq ' + env.seq + ') — ارفعِ الملفَّ المنزَّلَ حسبَ الخطواتِ أدناه.', 'ok');
+    } catch (e) { say($('revMsg'), e.message, 'err'); }
+  });
+  $('revImport').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const env = JSON.parse(await f.text());
+      if (!env || !Array.isArray(env.entries) || !Number.isInteger(env.seq)) throw new Error('ملفٌّ غيرُ صالح');
+      const okSig = publicKey ? await C.verifyRevocations(env, publicKey) : null;
+      const rv = loadRev(); rv.seq = Math.max(rv.seq, env.seq);
+      env.entries.forEach((x) => { if (!rv.entries.some((y) => (x.id && y.id === x.id) || (x.fp && y.fp === x.fp))) rv.entries.push({ id: x.id, fp: x.fp, at: x.at }); });
+      rv.published = revDigest(rv); saveRev(rv); renderRev(); renderTable();
+      say($('revMsg'), 'استُوردت ' + env.entries.length + ' مدخلًا (seq ' + env.seq + ')' + (okSig === null ? ' — لم يُتحقَّق من التوقيع (لا مفتاحَ محمَّل).' : okSig ? ' — التوقيعُ صحيح ✓' : ' — تحذير: التوقيعُ لا يطابقُ مفتاحَك!'), okSig === false ? 'err' : 'ok');
+    } catch (err) { say($('revMsg'), 'تعذّر الاستيراد: ' + err.message, 'err'); }
+    e.target.value = '';
+  });
+
+  /* ── المفتاح الخاص ── */
+  function setKeyState() {
+    const el = $('keyState');
+    if (!privateKey) { el.textContent = 'المفتاحُ الخاصُّ غيرُ محمَّل'; el.className = 'badge off'; return; }
+    el.textContent = publicKey === C.APP_EMBEDDED_PUBLIC_KEY ? 'المفتاحُ محمَّلٌ ✓ يطابقُ البرنامج' : 'المفتاحُ محمَّلٌ — لا يطابقُ مفتاحَ البرنامجِ الحالي';
+    el.className = 'badge ' + (publicKey === C.APP_EMBEDDED_PUBLIC_KEY ? 'on' : 'off');
+  }
+  async function loadKey(text) {
+    try {
+      privateKey = await C.importPrivateKey(text); keyText = text;
+      publicKey = await C.publicKeyOf(privateKey);
+      const match = publicKey === C.APP_EMBEDDED_PUBLIC_KEY;
+      say($('keyMsg'), match ? 'تمّ التحميل — المفتاحُ يطابقُ المفتاحَ العامَّ المضمَّنَ في البرنامج.' : 'تمّ التحميل، لكنّ المفتاحَ العامَّ لا يطابقُ المضمَّنَ في البرنامجِ الحالي: مفاتيحُك لن تُقبَلَ إلا في بناءٍ يتضمّنُه.', match ? 'ok' : 'err');
+      kv($('keyMeta'), [['المفتاح العام', publicKey], ['مضمَّنٌ في البرنامج؟', match ? 'نعم' : 'لا']]);
+      $('privIn').value = '';
+    } catch (e) { privateKey = null; publicKey = ''; say($('keyMsg'), e.message, 'err'); kv($('keyMeta'), []); }
+    setKeyState();
+  }
+  $('loadKey').addEventListener('click', () => loadKey($('privIn').value));
+  $('privFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (f) await loadKey(await f.text()); e.target.value = ''; });
+  $('clearKey').addEventListener('click', () => { privateKey = null; publicKey = ''; $('privIn').value = ''; kv($('keyMeta'), []); say($('keyMsg'), 'أُزيلَ المفتاحُ من الذاكرة.', 'ok'); setKeyState(); });
+  $('genKey').addEventListener('click', async () => {
+    if (!(await confirmX('زوجُ مفاتيحَ جديد', 'يُبطلُ مفاتيحَك القديمةَ في أيِّ نسخةٍ تُبنى بمفتاحِه العامّ. متابعة؟'))) return;
+    const kp = await C.generateKeyPair();
+    $('genPriv').value = kp.privateKeyPkcs8; $('genPub').value = kp.publicKeySpki; $('genOut').hidden = false;
+  });
+  $('genDl').addEventListener('click', () => download('foxos-license-private.txt', $('genPriv').value + '\n'));
+
+  /* ── إصدار ── */
+  $('days').addEventListener('change', () => { $('customWrap').hidden = $('days').value !== 'custom'; });
+  $('plan').addEventListener('change', () => { $('trialWarn').hidden = $('plan').value !== 'trial'; });
+  $('issueBtn').addEventListener('click', async () => {
+    const msg = $('issueMsg'); say(msg, '');
+    try {
+      if (!privateKey) throw new Error('حمّلِ المفتاحَ الخاصَّ أولًا من تبويبِ «المفاتيح».');
+      const fp = C.parseFingerprint($('fp').value);
+      const customer = $('customer').value.trim();
+      if (!customer) throw new Error('اكتبِ اسمَ العميل.');
+      const type = $('plan').value;
+      let days, expiresAtMs;
+      if ($('days').value === 'custom') { if (!$('expires').value) throw new Error('اختَرْ تاريخَ الانتهاء.'); expiresAtMs = Date.parse($('expires').value + 'T23:59:59Z'); } else days = Number($('days').value);
+      const r = await C.issue({ privateKey, fingerprint: fp, type, days, expiresAtMs });
+      const rec = { id: crypto.randomUUID(), key_id: await C.keyId(r.payloadBytes), customer, type, issued_at: r.payload.issued_at, expires_at: r.payload.expires_at, fingerprint: fp, fp_hash: await fpHash(fp), notes: $('notes').value.trim(), key: r.key };
+      save(load().concat(rec));
+      $('keyOut').value = r.key; $('resultCard').hidden = false;
+      kv($('resultMeta'), [['العميل', customer], ['النوع', PLAN_LABEL[type]], ['يبدأ', r.payload.issued_at], ['ينتهي', r.payload.expires_at], ['الجهاز', rec.fp_hash.slice(0, 16) + '…']]);
+      say(msg, 'تمّ الإصدارُ والحفظُ في سجلِّ العملاء.', 'ok');
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (e) { say(msg, e.message, 'err'); }
+  });
+  $('fp').addEventListener('input', () => { try { C.parseFingerprint($('fp').value); say($('fpMsg'), 'بصمةٌ صالحة ✓', 'ok'); } catch (e) { say($('fpMsg'), $('fp').value.trim() ? e.message : '', 'err'); } });
+  $('copyBtn').addEventListener('click', () => navigator.clipboard.writeText($('keyOut').value).then(() => { $('copyBtn').textContent = 'تمّ النسخ ✓'; setTimeout(() => ($('copyBtn').textContent = 'نسخ'), 1500); }, () => { $('keyOut').select(); }));
+  $('dlBtn').addEventListener('click', () => download('foxos-activation-key.txt', $('keyOut').value + '\n'));
+
+  /* ── تحقق ── */
+  $('vBtn').addEventListener('click', async () => {
+    const r = await C.verifyKey($('vKey').value, $('vPub').value.trim() || C.APP_EMBEDDED_PUBLIC_KEY);
+    say($('vMsg'), r.ok ? 'التوقيعُ صحيحٌ ✓' : r.error, r.ok ? 'ok' : 'err');
+    kv($('vMeta'), r.payload ? [['النوع', r.payload.type], ['أُصدر', r.payload.issued_at], ['ينتهي', r.payload.expires_at], ['الجهاز (hostname)', r.payload.fingerprint && r.payload.fingerprint.hostname], ['منتهٍ؟', Date.parse(r.payload.expires_at) <= Date.now() ? 'نعم' : 'لا']] : []);
+  });
+
+    /* ── خزنةٌ مشفَّرة + نشرٌ تلقائيّ ── */
+  const te = new TextEncoder(), td = new TextDecoder();
+  const b64e = (u) => { const a = new Uint8Array(u); let s = ''; for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); };
+  const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const kdf = async (pass, salt) => crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, await crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  const seal = async (text, pass) => { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); return { s: b64e(salt), i: b64e(iv), c: b64e(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await kdf(pass, salt), te.encode(text))) }; };
+  const unseal = async (o, pass) => td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(o.i) }, await kdf(pass, b64d(o.s)), b64d(o.c)));
+  let keyText = '', ghToken = '', VAULT = {};
+  const GH = 'https://api.github.com/repos/MostafaOkhrais/foxos-landing/contents/revocations.json';
+
+  async function saveVault() {
+    const m = $('vaultMsg');
+    try {
+      if (!DB) throw new Error('قاعدةُ البيانات غيرُ متاحة.');
+      const pass = $('vaultPass').value;
+      if (pass.length < 6) throw new Error('اكتبْ كلمةَ سرٍّ من 6 أحرفٍ على الأقل (تختارُها أنت وتحفظُها).');
+      const t = $('ghToken').value.trim();
+      if (!keyText && !t) throw new Error('حمِّلِ المفتاحَ السرّيَّ أولًا (أو الصقْ رمزَ GitHub).');
+      const next = Object.assign({}, VAULT);
+      if (keyText) next.key = await seal(keyText, pass);
+      if (t) { next.token = await seal(t, pass); ghToken = t; }
+      await DB.doc('store/vault').set(next);
+      VAULT = next; $('ghToken').value = ''; $('vaultPass').value = '';
+      say(m, 'تمّ الحفظُ مشفَّرًا ✓ — من الآن تفتحُ الخزنةَ بكلمةِ السرِّ فقط.', 'ok'); syncGuide();
+    } catch (e) { say(m, e.message, 'err'); }
+  }
+  async function openVault(pass, msgEl) {
+    try {
+      if (!VAULT.key) throw new Error('لا توجدُ خزنةٌ محفوظةٌ بعد.');
+      let ktxt; try { ktxt = await unseal(VAULT.key, pass); } catch { throw new Error('كلمةُ السرِّ خاطئة.'); }
+      await loadKey(ktxt); keyText = ktxt;
+      if (VAULT.token) { try { ghToken = await unseal(VAULT.token, pass); } catch { /* ignore */ } }
+      say(msgEl, 'فُتحت الخزنةُ ✓' + (ghToken ? ' — النشرُ التلقائيُّ جاهز.' : ' (لا يوجدُ رمزُ GitHub: سيُنزَّلُ ملفُّ الإيقافِ لترفعَه يدويًّا).'), 'ok');
+      $('guidePass').value = ''; syncGuide();
+    } catch (e) { say(msgEl, e.message, 'err'); }
+  }
+  function syncGuide() {
+    $('guideOpenWrap').hidden = !VAULT.key || !!privateKey;
+    $('guideFirst').hidden = !!VAULT.key;
+    $('vaultState').textContent = (VAULT.key ? 'المفتاحُ السرّي: محفوظٌ مشفَّرًا ✓' : 'المفتاحُ السرّي: غيرُ محفوظ') + ' · ' + (VAULT.token ? 'رمزُ GitHub: محفوظ ✓' : 'رمزُ GitHub: غيرُ محفوظ (النشرُ يدويّ)');
+  }
+  $('vaultSave').addEventListener('click', saveVault);
+  $('guideOpen').addEventListener('click', () => openVault($('guidePass').value, $('guideMsg')));
+  $('guidePass').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('guideOpen').click(); });
+  $('vaultOpen').addEventListener('click', () => openVault($('vaultPass').value, $('vaultMsg')));
+  $('vaultWipe').addEventListener('click', async () => { if (!(await confirmX('مسحُ الخزنة', 'سيُحذَفُ المفتاحُ ورمزُ GitHub المحفوظان (تبقى نسختُك الأصلية). متابعة؟'))) return; try { await DB.doc('store/vault').set({}); VAULT = {}; ghToken = ''; syncGuide(); say($('vaultMsg'), 'مُسحت الخزنة.', 'ok'); } catch (e) { say($('vaultMsg'), e.message, 'err'); } });
+
+  async function ghPublish(env) {
+    const h = { Authorization: 'Bearer ' + ghToken, Accept: 'application/vnd.github+json' };
+    let sha; const g = await fetch(GH + '?ref=main', { headers: h });
+    if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error('GitHub ' + g.status + (g.status === 401 ? ' (الرمزُ غيرُ صالحٍ أو منتهٍ)' : ''));
+    const body = { message: 'revocations seq ' + env.seq, branch: 'main', content: b64e(te.encode(JSON.stringify(env, null, 2) + '\n')) };
+    if (sha) body.sha = sha;
+    const p = await fetch(GH, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify(body) });
+    if (!p.ok) throw new Error('GitHub ' + p.status + (p.status === 403 || p.status === 404 ? ' (تأكّدْ أنّ الرمزَ يملكُ صلاحيةَ Contents: Read and write على المستودع)' : ''));
+  }
+  const autoPublish = () => setTimeout(() => $('revExport').click(), 0);
+
+  setKeyState();
+  (async () => {
+    const w = $('storeWarn');
+    try { DL = await claude.use('downloads'); } catch { DL = null; }
+    try {
+      DB = await claude.use('db');
+      if (!DB) throw new Error('قاعدةُ البيانات غيرُ متاحة (سجِّلِ الدخولَ إلى claude.ai).');
+      const snap = await DB.doc('store/main').get();
+      const d = snap.data && snap.data();
+      if (d) MEM = { licenses: Array.isArray(d.licenses) ? d.licenses : [], rev: d.rev && Array.isArray(d.rev.entries) ? d.rev : MEM.rev };
+    } catch (e) { DB = null; w.hidden = false; w.textContent = 'وضعُ الذاكرةِ فقط — لن يُحفَظَ شيءٌ: ' + (e && e.message || e); }
+    try { const vs = await DB.doc('store/vault').get(); VAULT = (vs.data && vs.data()) || {}; } catch { VAULT = {}; }
+    syncGuide(); renderTable(); renderRev();
+  })();
+})();
+</script>
+<script>(function(){var g=document.getElementById("guide"),k=document.getElementById("keyState");function u(){g.hidden=k.classList.contains("on")||/محمَّلٌ ✓|محمَّلٌ —/.test(k.textContent)}new MutationObserver(u).observe(k,{childList:true,characterData:true,subtree:true,attributes:true});u();document.getElementById("goKeys").addEventListener("click",function(){document.getElementById("t-keys").click()})})();</script>
+</body></html>
